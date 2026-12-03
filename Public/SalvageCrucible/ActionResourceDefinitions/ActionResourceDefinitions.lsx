@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<save>
+  <version major="4" minor="0" revision="0" build="300"/>
+  <region id="ActionResourceDefinitions">
+    <node id="root">
+      <children>
+        <node id="ActionResourceDefinition">
+          <attribute id="Description" type="TranslatedString" handle="h5c1a0000000000000000000000000ff9" version="1"/>
+          <attribute id="DisplayName" type="TranslatedString" handle="h5c1a0000000000000000000000000ff8" version="1"/>
+          <attribute id="MaxLevel" type="uint32" value="0"/>
+          <attribute id="Name" type="FixedString" value="SCR_FatePoint"/>
+          <attribute id="ReplenishType" type="FixedString" value="Rest"/>
+          <attribute id="ShowOnActionResourcePanel" type="bool" value="false"/>
+          <attribute id="UUID" type="guid" value="5c1a0000-0000-4000-8000-000000000012"/>
+        </node>
+      </children>
+    </node>
+  </region>
+</save>

@@ -1,0 +1,46 @@
+{
+    "SchemaVersion": 1,
+    "ModName": "Salvage Crucible",
+    "Tabs": [
+        {
+            "TabId": "salvage_crucible",
+            "TabName": "余烬熔炉",
+            "Handles": {
+                "NameHandle": "h5c1a000000000000000000000000023d"
+            },
+            "Sections": [
+                {
+                    "SectionId": "mod_consumables",
+                    "SectionName": "消耗品子池",
+                    "Handles": {
+                        "NameHandle": "h5c1a000000000000000000000000023e"
+                    },
+                    "Settings": [
+                        {
+                            "Id": "sc_mod_mystra",
+                            "Name": "Mystra 卷轴",
+                            "Type": "checkbox",
+                            "Default": false,
+                            "Tooltip": "开启后，消耗品抽取与「熔炉馈赠」可能抽到 Mystra's Scrolls 的物品。默认关闭。",
+                            "Handles": {
+                                "NameHandle": "h5c1a000000000000000000000000023f",
+                                "TooltipHandle": "h5c1a0000000000000000000000000240"
+                            }
+                        },
+                        {
+                            "Id": "sc_mod_expansion",
+                            "Name": "5E EXPANSION",
+                            "Type": "checkbox",
+                            "Default": false,
+                            "Tooltip": "开启后，消耗品抽取可能抽到 Expansion 的物品。默认关闭。",
+                            "Handles": {
+                                "NameHandle": "h5c1a0000000000000000000000000241",
+                                "TooltipHandle": "h5c1a0000000000000000000000000242"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

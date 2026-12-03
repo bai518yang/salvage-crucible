@@ -1,0 +1,7 @@
+new entry "SCR_PB_DB_14"
+type "PassiveData"
+data "DisplayName" "h5c1a0000000000000000000000000030"
+data "Description" "h5c1a0000000000000000000000000207"
+data "Icon" "SC_Icon_Debuff_14"
+data "Properties" "Highlighted"
+data "Boosts" "RollBonus(RawAbility,-2,Intelligence);RollBonus(RawAbility,-2,Wisdom)"

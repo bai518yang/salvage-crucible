@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<save>
+    <version major="4" minor="0" revision="9" build="328"/>
+    <region id="IconUVList">
+        <node id="root">
+            <children>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_01"/>
+                    <attribute id="U1" type="float" value="0.00048828125"/>
+                    <attribute id="U2" type="float" value="0.06201171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_02"/>
+                    <attribute id="U1" type="float" value="0.06298828125"/>
+                    <attribute id="U2" type="float" value="0.12451171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_03"/>
+                    <attribute id="U1" type="float" value="0.12548828125"/>
+                    <attribute id="U2" type="float" value="0.18701171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_04"/>
+                    <attribute id="U1" type="float" value="0.18798828125"/>
+                    <attribute id="U2" type="float" value="0.24951171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_05"/>
+                    <attribute id="U1" type="float" value="0.25048828125"/>
+                    <attribute id="U2" type="float" value="0.31201171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_06"/>
+                    <attribute id="U1" type="float" value="0.31298828125"/>
+                    <attribute id="U2" type="float" value="0.37451171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_07"/>
+                    <attribute id="U1" type="float" value="0.37548828125"/>
+                    <attribute id="U2" type="float" value="0.43701171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_08"/>
+                    <attribute id="U1" type="float" value="0.43798828125"/>
+                    <attribute id="U2" type="float" value="0.49951171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_09"/>
+                    <attribute id="U1" type="float" value="0.50048828125"/>
+                    <attribute id="U2" type="float" value="0.56201171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_10"/>
+                    <attribute id="U1" type="float" value="0.56298828125"/>
+                    <attribute id="U2" type="float" value="0.62451171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_11"/>
+                    <attribute id="U1" type="float" value="0.62548828125"/>
+                    <attribute id="U2" type="float" value="0.68701171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_12"/>
+                    <attribute id="U1" type="float" value="0.68798828125"/>
+                    <attribute id="U2" type="float" value="0.74951171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_13"/>
+                    <attribute id="U1" type="float" value="0.75048828125"/>
+                    <attribute id="U2" type="float" value="0.81201171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_14"/>
+                    <attribute id="U1" type="float" value="0.81298828125"/>
+                    <attribute id="U2" type="float" value="0.87451171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_15"/>
+                    <attribute id="U1" type="float" value="0.87548828125"/>
+                    <attribute id="U2" type="float" value="0.93701171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_16"/>
+                    <attribute id="U1" type="float" value="0.93798828125"/>
+                    <attribute id="U2" type="float" value="0.99951171875"/>
+                    <attribute id="V1" type="float" value="0.00048828125"/>
+                    <attribute id="V2" type="float" value="0.06201171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_17"/>
+                    <attribute id="U1" type="float" value="0.00048828125"/>
+                    <attribute id="U2" type="float" value="0.06201171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_18"/>
+                    <attribute id="U1" type="float" value="0.06298828125"/>
+                    <attribute id="U2" type="float" value="0.12451171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_19"/>
+                    <attribute id="U1" type="float" value="0.12548828125"/>
+                    <attribute id="U2" type="float" value="0.18701171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Buff_20"/>
+                    <attribute id="U1" type="float" value="0.18798828125"/>
+                    <attribute id="U2" type="float" value="0.24951171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_01"/>
+                    <attribute id="U1" type="float" value="0.25048828125"/>
+                    <attribute id="U2" type="float" value="0.31201171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_02"/>
+                    <attribute id="U1" type="float" value="0.31298828125"/>
+                    <attribute id="U2" type="float" value="0.37451171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_03"/>
+                    <attribute id="U1" type="float" value="0.37548828125"/>
+                    <attribute id="U2" type="float" value="0.43701171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_04"/>
+                    <attribute id="U1" type="float" value="0.43798828125"/>
+                    <attribute id="U2" type="float" value="0.49951171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_05"/>
+                    <attribute id="U1" type="float" value="0.50048828125"/>
+                    <attribute id="U2" type="float" value="0.56201171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_06"/>
+                    <attribute id="U1" type="float" value="0.56298828125"/>
+                    <attribute id="U2" type="float" value="0.62451171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_07"/>
+                    <attribute id="U1" type="float" value="0.62548828125"/>
+                    <attribute id="U2" type="float" value="0.68701171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_08"/>
+                    <attribute id="U1" type="float" value="0.68798828125"/>
+                    <attribute id="U2" type="float" value="0.74951171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_09"/>
+                    <attribute id="U1" type="float" value="0.75048828125"/>
+                    <attribute id="U2" type="float" value="0.81201171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_10"/>
+                    <attribute id="U1" type="float" value="0.81298828125"/>
+                    <attribute id="U2" type="float" value="0.87451171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_11"/>
+                    <attribute id="U1" type="float" value="0.87548828125"/>
+                    <attribute id="U2" type="float" value="0.93701171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_12"/>
+                    <attribute id="U1" type="float" value="0.93798828125"/>
+                    <attribute id="U2" type="float" value="0.99951171875"/>
+                    <attribute id="V1" type="float" value="0.06298828125"/>
+                    <attribute id="V2" type="float" value="0.12451171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_13"/>
+                    <attribute id="U1" type="float" value="0.00048828125"/>
+                    <attribute id="U2" type="float" value="0.06201171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_14"/>
+                    <attribute id="U1" type="float" value="0.06298828125"/>
+                    <attribute id="U2" type="float" value="0.12451171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_15"/>
+                    <attribute id="U1" type="float" value="0.12548828125"/>
+                    <attribute id="U2" type="float" value="0.18701171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_16"/>
+                    <attribute id="U1" type="float" value="0.18798828125"/>
+                    <attribute id="U2" type="float" value="0.24951171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_17"/>
+                    <attribute id="U1" type="float" value="0.25048828125"/>
+                    <attribute id="U2" type="float" value="0.31201171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_18"/>
+                    <attribute id="U1" type="float" value="0.31298828125"/>
+                    <attribute id="U2" type="float" value="0.37451171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_19"/>
+                    <attribute id="U1" type="float" value="0.37548828125"/>
+                    <attribute id="U2" type="float" value="0.43701171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Debuff_20"/>
+                    <attribute id="U1" type="float" value="0.43798828125"/>
+                    <attribute id="U2" type="float" value="0.49951171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_DB17_Action"/>
+                    <attribute id="U1" type="float" value="0.50048828125"/>
+                    <attribute id="U2" type="float" value="0.56201171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_DB17_Sack"/>
+                    <attribute id="U1" type="float" value="0.56298828125"/>
+                    <attribute id="U2" type="float" value="0.62451171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Item_Bag"/>
+                    <attribute id="U1" type="float" value="0.62548828125"/>
+                    <attribute id="U2" type="float" value="0.68701171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Item_Liquid"/>
+                    <attribute id="U1" type="float" value="0.68798828125"/>
+                    <attribute id="U2" type="float" value="0.74951171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Item_ConcGold"/>
+                    <attribute id="U1" type="float" value="0.75048828125"/>
+                    <attribute id="U2" type="float" value="0.81201171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Item_ConcPurple"/>
+                    <attribute id="U1" type="float" value="0.81298828125"/>
+                    <attribute id="U2" type="float" value="0.87451171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Item_ConcBlue"/>
+                    <attribute id="U1" type="float" value="0.87548828125"/>
+                    <attribute id="U2" type="float" value="0.93701171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Spell_Sacrifice"/>
+                    <attribute id="U1" type="float" value="0.93798828125"/>
+                    <attribute id="U2" type="float" value="0.99951171875"/>
+                    <attribute id="V1" type="float" value="0.12548828125"/>
+                    <attribute id="V2" type="float" value="0.18701171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Spell_RwMat"/>
+                    <attribute id="U1" type="float" value="0.00048828125"/>
+                    <attribute id="U2" type="float" value="0.06201171875"/>
+                    <attribute id="V1" type="float" value="0.18798828125"/>
+                    <attribute id="V2" type="float" value="0.24951171875"/>
+                </node>
+                <node id="IconUV">
+                    <attribute id="MapKey" type="FixedString" value="SC_Icon_Spell_RwCons"/>
+                    <attribute id="U1" type="float" value="0.06298828125"/>
+                    <attribute id="U2" type="float" value="0.12451171875"/>
+                    <attribute id="V1" type="float" value="0.18798828125"/>
+                    <attribute id="V2" type="float" value="0.24951171875"/>
+                </node>
+            </children>
+        </node>
+    </region>
+    <region id="TextureAtlasInfo">
+        <node id="root">
+            <children>
+                <node id="TextureAtlasIconSize">
+                    <attribute id="Height" type="int32" value="64"/>
+                    <attribute id="Width" type="int32" value="64"/>
+                </node>
+                <node id="TextureAtlasPath">
+                    <attribute id="Path" type="string" value="Assets/Textures/Icons/SC_Icons.dds"/>
+                    <attribute id="UUID" type="FixedString" value="d34b7c1a-9f2e-4c6b-8a51-0c7d2e9f4b13"/>
+                </node>
+                <node id="TextureAtlasTextureSize">
+                    <attribute id="Height" type="int32" value="1024"/>
+                    <attribute id="Width" type="int32" value="1024"/>
+                </node>
+            </children>
+        </node>
+    </region>
+</save>

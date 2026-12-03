@@ -1,0 +1,17 @@
+# Build output and local scratch ------------------------------------------------
+dist/
+_tmp/
+
+# Local toolchain that is not part of the repository ------------------------------
+bin/
+obj/
+.vs/
+ark_key.txt
+
+# Python -------------------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# Packed / backup artifacts ------------------------------------------------------
+*.pak
+*.bak

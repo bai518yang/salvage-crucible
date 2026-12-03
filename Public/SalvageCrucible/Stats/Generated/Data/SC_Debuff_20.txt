@@ -1,0 +1,8 @@
+new entry "SCR_DB_20"
+type "StatusData"
+data "StatusType" "BOOST"
+data "DisplayName" "h5c1a0000000000000000000000000036"
+data "Description" "h5c1a000000000000000000000000023c"
+data "Icon" "SC_Icon_Debuff_20"
+data "StatusPropertyFlags" "DisableOverhead;DisableCombatlog"
+data "StackId" "SCR_DB_20"

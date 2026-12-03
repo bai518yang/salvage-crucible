@@ -1,0 +1,7 @@
+new entry "SCR_PB_DB_15"
+type "PassiveData"
+data "DisplayName" "h5c1a0000000000000000000000000031"
+data "Description" "h5c1a0000000000000000000000000208"
+data "Icon" "SC_Icon_Debuff_15"
+data "Properties" "Highlighted"
+data "Boosts" "RollBonus(RawAbility,-2,Charisma)"

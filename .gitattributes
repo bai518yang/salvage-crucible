@@ -1,0 +1,10 @@
+# Treat every file as binary for line-ending purposes: checkouts must be byte-identical
+# (the pak build compares source bytes; CRLF conversion would change the pak hash).
+* -text
+
+# Binary content: never diff these.
+*.DDS binary
+*.dds binary
+*.lsf binary
+*.loca binary
+*.png binary
