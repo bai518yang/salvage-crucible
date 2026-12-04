@@ -466,6 +466,24 @@ local function rollDraws(tier, failChance, guid)
     return results, skills, failed
 end
 
+-- 角色显示名（Hunter.lua 同款三段回退，最后回退「未知」）
+local function charName(guid)
+    -- 角色 DisplayName 组件里是真正的 loca 句柄；优先走这条
+    local okH, h = pcall(function()
+        return Ext.Entity.Get(guid).DisplayName.NameKey.Handle.Handle
+    end)
+    if okH and type(h) == "string" and h ~= "" then
+        local n = SC.Text(h, h)
+        if type(n) == "string" and n ~= "" and n ~= h then return n end
+    end
+    local ok, name = pcall(Osi.GetDisplayName, guid)
+    if ok and type(name) == "string" and name ~= "" then
+        local n = SC.Text(name, name)
+        if type(n) == "string" and n ~= "" then return n end
+    end
+    return "未知"
+end
+
 function SC.Crucible.OnSacrifice(characterGuid)
     characterGuid = SC.NormCharId(characterGuid)
     if not characterGuid then return end
@@ -639,26 +657,29 @@ function SC.Crucible.OnSacrifice(characterGuid)
             elseif member then
                 SC.Log("debuff applied " .. tostring(id) .. " -> " .. tostring(member))
                 applied[#applied + 1] = { member = member, id = id }
-                failText[#failText + 1] = tostring(member):sub(1, 8) .. " 中 "
-                    .. SC.Debuffs.NameOf(id)
+                failText[#failText + 1] = charName(member) .. " 获得「"
+                    .. SC.Debuffs.NameOf(id) .. "」"
             else
                 SC.Log("debuff: no carrier this draw")
             end
         end
     end
-    local fatalText = nil
+    local fatalText, fatalName = nil, nil
     if failed >= C.DRAW.COUNT then
-        -- 3 抽全大失败 → 致命升级（设计 §6.5）
-        local okF, text = pcall(SC.Fatal.Resolve, state, applied, characterGuid)
+        -- 3 抽全大失败 → 致命升级（设计 §6.5）；Resolve 现在还会回传被升级的 debuff id
+        local okF, text, _who, fid = pcall(SC.Fatal.Resolve, state, applied, characterGuid)
         if okF then
             fatalText = text
+            if fid then fatalName = SC.Debuffs.NameOf(fid) end
         else
             SC.Log("fatal error: " .. tostring(text))
         end
     end
     local parts = { "档位 " .. tostring(tier) .. "，奖励技能 " .. tostring(#skills) .. " 个" }
+    local chanceNow = nil
+    local grudgeNow = nil
     if failed > 0 then
-        local chanceNow = select(1, SC.Debuffs.FailChance(state, characterGuid))
+        chanceNow, grudgeNow = SC.Debuffs.FailChance(state, characterGuid)
         local line = "大失败 " .. tostring(failed) .. " 次"
         if #failText > 0 then line = line .. "：" .. table.concat(failText, "、") end
         line = line .. string.format("（下次大失败率 %d%%）",
@@ -668,6 +689,30 @@ function SC.Crucible.OnSacrifice(characterGuid)
     if fatalText then parts[#parts + 1] = fatalText end
     if recycle then parts[#parts + 1] = "原液回炉按 2400 计" end
     SC.Log("sacrifice done: " .. table.concat(parts, "；"))
+
+    -- 玩家提示：大失败汇总（一次操作只弹一个框；failed == 0 不弹）
+    -- 经验教训：文本过长（前几版 ~200 字）会让客户端在关框时崩（0xC0000005）；这里固定成
+    -- 短行多行格式。行结构：大失败 N 次 / 角色：debuff / 致命升级：debuff / 失败率：X％
+    if failed > 0 then
+        local lines = { "大失败 " .. tostring(failed) .. " 次：" }
+        for _, a in ipairs(applied) do
+            lines[#lines + 1] = charName(a.member) .. "：" .. SC.Debuffs.NameOf(a.id)
+        end
+        if fatalText then
+            -- 只写 debuff 名，不写效果
+            lines[#lines + 1] = "致命升级：" .. (fatalName or fatalText)
+        end
+        lines[#lines + 1] = string.format("失败率：%d％",
+            math.floor((chanceNow or 0) * 100 + 0.5))
+        local send = table.concat(lines, "\n")
+        SC.Log("box: " .. send:gsub("\n", " | "))
+        Ext.Timer.WaitFor(600, function()
+            local okB, errB = pcall(Osi.OpenMessageBox, characterGuid, send)
+            SC.Log("box open ok=" .. tostring(okB)
+                .. (okB and "" or (" err=" .. tostring(errB))))
+            SC.SaveLog()
+        end)
+    end
 
     -- 两段式：先让 RemoveSpell 在帧末落地，再发新技能
     Ext.Timer.WaitFor(400, function()

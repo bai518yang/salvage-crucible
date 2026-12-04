@@ -79,13 +79,13 @@ local function upgrade(member, d, reason)
         log("already fatal member=" .. short(member) .. " id=" .. d.id
             .. " reason=" .. reason)
         return string.format("致命：%s 的「%s」已是每场战斗 10 回合",
-            charName(member), SC.Debuffs.NameOf(d.id))
+            charName(member), SC.Debuffs.NameOf(d.id)), member, d.id
     end
     if not setUpgrade(member, d) then return nil end
     log("upgrade member=" .. short(member) .. " id=" .. d.id
         .. " reason=" .. reason)
     return string.format("致命升级：%s 的「%s」每场战斗持续 10 回合",
-        charName(member), SC.Debuffs.NameOf(d.id))
+        charName(member), SC.Debuffs.NameOf(d.id)), member, d.id
 end
 
 -- 入口：applied = { { member = guid, id = "SCR_DB_xx" }, ... }（本次 ApplyOne 成功项）
@@ -114,9 +114,9 @@ function SC.Fatal.Resolve(state, applied, actorGuid)
     end
     if #thisDraw > 0 then
         local pick = thisDraw[math.random(#thisDraw)]
-        local text = upgrade(pick.member, pick.d, "this-draw")
+        local text, who, fid = upgrade(pick.member, pick.d, "this-draw")
         pcall(SC.SaveLog)
-        return text
+        return text, who, fid
     end
 
     -- anchor：本次成功施加者中随机；全失败回退献祭者
@@ -136,9 +136,9 @@ function SC.Fatal.Resolve(state, applied, actorGuid)
     end
     if #owned > 0 then
         local d = owned[math.random(#owned)]
-        local text = upgrade(anchor, d, "existing")
+        local text, who, fid = upgrade(anchor, d, "existing")
         pcall(SC.SaveLog)
-        return text
+        return text, who, fid
     end
 
     -- 4：从战斗类池随机赋予 1 个（不做 6 条上限检查，只排除已拥有）
@@ -169,7 +169,7 @@ function SC.Fatal.Resolve(state, applied, actorGuid)
         .. " reason=grant anchor=" .. anchorSrc)
     pcall(SC.SaveLog)
     return string.format("致命升级：%s 获得「%s」（每场战斗 10 回合）",
-        charName(anchor), SC.Debuffs.NameOf(d.id))
+        charName(anchor), SC.Debuffs.NameOf(d.id)), anchor, d.id
 end
 
 return SC.Fatal
