@@ -23,6 +23,17 @@ local function cleanup()
             pcall(Osi.RemoveStatus, g, STATUS)
             log("cleanup leftover " .. tostring(g):sub(1, 8))
         end
+        -- 1.0.6：坚韧刻印上限从 10 层改为 5 层（每层 +10 HP）。
+        -- 旧存档里可能还留着 6–10 层被动（每层 +5 HP），它们不在新的 levels 表里，
+        -- 会和新的 1–5 层叠加导致 HP 偏高，这里把它们摘掉。
+        for i = 6, 10 do
+            local id = "SCR_PB_12_" .. i
+            local okP, has = pcall(Osi.HasPassive, g, id)
+            if okP and tonumber(has) == 1 then
+                pcall(Osi.RemovePassive, g, id)
+                log("cleanup legacy toughness " .. id .. " -> " .. tostring(g):sub(1, 8))
+            end
+        end
     end
 end
 

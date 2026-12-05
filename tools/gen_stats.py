@@ -366,10 +366,10 @@ DESIGNS = [
     dict(idx=11, tier="blue", name="疾风刻印", cap=3, kind="levels",
          boost=lambda n: "ActionResource(Movement, %d, 0)" % (3 * n),
          desc=lambda n: "移动 +%dm。" % (3 * n)),
-    dict(idx=12, tier="blue", name="坚韧刻印", cap=10, kind="levels",
-         # 每层 +5 最大 HP（等级被动承载累计值，只保留最高等级那条）
-         boost=lambda n: "IncreaseMaxHP(%d)" % (5 * n),
-         desc=lambda n: "最大 HP +%d。" % (5 * n)),
+    dict(idx=12, tier="blue", name="坚韧刻印", cap=5, kind="levels",
+         # 每层 +10 最大 HP（上限 5 层 = +50；等级被动承载累计值，只保留最高等级那条）
+         boost=lambda n: "IncreaseMaxHP(%d)" % (10 * n),
+         desc=lambda n: "最大 HP +%d。" % (10 * n)),
     # 设计稿 2026-11-30：奥术共振从蓝档升到紫档（编号仍用实现 idx=13，避免旧存档失效）
     dict(idx=9, tier="purple", name="奥术共振", cap=3, kind="levels",
          # 设计稿 v3.2（已确认）：每叠额外获得对应环位法术位，环位从 2 环起
