@@ -114,45 +114,74 @@ local function giveItems(tpl, guid, qty)
 end
 
 local function settleMaterial(guid, tier)
-    local materials = SC.Pools.materials
-    local supplies = SC.Pools.supplies
-    local total = #materials + #supplies
-    if total == 0 then return 0 end
-    local idx = math.random(total)
-    local entry, kind
-    if idx <= #materials then
-        entry = materials[idx]
-        kind = "tableware"
-    else
-        entry = supplies[idx - #materials]
+    -- 设计 §5.1：材料池只有两类，各 50%：营地补给 / 炼金材料；
+    -- 先抽类，再在类内等概率抽 1 条，最后按 §4.4 给同款 N 份。
+    local supplies = SC.Pools.supplies or {}
+    local alchemy = SC.Pools.alchemy or {}
+    local kind, entry
+    if math.random(2) == 2 and #alchemy > 0 then
+        kind = "alchemy"
+        entry = alchemy[math.random(#alchemy)]
+    elseif #supplies > 0 then
+        entry = supplies[math.random(#supplies)]
         kind = entry.kind or "food"
+    elseif #alchemy > 0 then
+        -- 营地补给池为空（不应发生）：退回炼金材料，避免整抽落空
+        SC.Log("settle material: supplies empty, fallback to alchemy")
+        kind = "alchemy"
+        entry = alchemy[math.random(#alchemy)]
+    else
+        SC.Log("settle material: empty pool")
+        return 0
     end
     local qty, cap
     if kind == "pack" then
         qty = C.QTY.pack + tier
         cap = C.QTY_CAP.pack
+    elseif kind == "alchemy" then
+        qty = C.QTY.herbMul * (C.QTY.herbBase + tier)
+        cap = C.QTY_CAP.herb
     else
-        qty = C.QTY.material + tier
-        cap = C.QTY_CAP.material
+        qty = C.QTY.food + tier
+        cap = C.QTY_CAP.food
     end
     qty = math.min(qty, cap)
     local made = giveItems(entry.tpl, guid, qty)
-    SC.Log("settle material " .. tostring(entry.stat) .. " " .. tostring(kind)
-        .. " x" .. tostring(made) .. "/" .. tostring(qty))
+    SC.Log("settle material kind=" .. tostring(kind) .. " stat=" .. tostring(entry.stat)
+        .. " x=" .. tostring(made) .. "/" .. tostring(qty))
     return made
+end
+
+-- 消耗品池过滤（设计 §5.2）：排除戏法与 1 环卷轴（cat=="scroll" 且 lvl<2）。
+-- mod 子池条目没有 lvl 字段：不崩、保留，并只记一次日志（MCM 默认关闭，不影响原版池）。
+local noLvlLogged = {}
+local function consumableAllowed(e)
+    local lvl = tonumber(e.lvl)
+    if lvl == nil then
+        local stat = tostring(e.stat)
+        if not noLvlLogged[stat] then
+            noLvlLogged[stat] = true
+            SC.Log("mod consumable without lvl: " .. stat)
+        end
+        return true
+    end
+    if e.cat == "scroll" and lvl < 2 then return false end
+    return true
 end
 
 local function settleConsumable(guid, tier)
     local rarity = SC.RarityRoll()
     local modPool = (SC.ModConsumables and SC.ModConsumables.List()) or {}
+    local pool = {}
+    for _, e in ipairs(SC.Pools.consumables) do
+        if consumableAllowed(e) then pool[#pool + 1] = e end
+    end
+    for _, e in ipairs(modPool) do
+        if consumableAllowed(e) then pool[#pool + 1] = e end
+    end
     local function collect(want)
         local list = {}
-        for _, e in ipairs(SC.Pools.consumables) do
-            local r = e.rarity
-            if r == nil or r == "" or r == RARITY_NONE then r = "Common" end
-            if r == want then list[#list + 1] = e end
-        end
-        for _, e in ipairs(modPool) do
+        for _, e in ipairs(pool) do
             local r = e.rarity
             if r == nil or r == "" or r == RARITY_NONE then r = "Common" end
             if r == want then list[#list + 1] = e end

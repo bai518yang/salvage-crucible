@@ -2,25 +2,25 @@
 -- 依据：设计终稿 v3.2（冻结）。所有数值集中于此，Lua 逻辑只引用本表。
 return {
   -- 转换结算（§3）
-  A = { RATE = 0.80, PERSUASION = 0.10, CAP = 2400, DIV = 3 },
-  DRAW = { COUNT = 3, FAIL_CHANCE = 0.05, ITEM_LIMIT = 20, USES_PER_REST = 2 },
+  A = { RATE = 1.00, PERSUASION = 0.10, CAP = 2400, DIV = 3 },
+  DRAW = { COUNT = 3, FAIL_CHANCE = 0.05, ITEM_LIMIT = 100, USES_PER_REST = 3 },
 
   -- 价值 6 档（§4.2）：tier 由 B=CEIL(A/3) 决定；最后一档到 800
   TIER_EDGES = { 100, 200, 300, 500, 700, 800 },
   TIER_Q = { 0.0, 0.2, 0.4, 0.6, 0.8, 1.0 },
 
   -- 第二轮类别概率（§4.2）：P(q) = (1-q)*P0 + q*P1
-  P0 = { material = 10, consumable = 50, temp = 35, permanent = 5 },
-  P1 = { material = 5,  consumable = 30, temp = 55, permanent = 10 },
+  P0 = { material = 10, consumable = 45, temp = 35, permanent = 10 },
+  P1 = { material = 5,  consumable = 35, temp = 40, permanent = 20 },
 
   -- 第三轮（§4.3）
-  RARITY_P = { Common = 35, Uncommon = 40, Rare = 20, VeryRare = 5 },
+  RARITY_P = { Common = 10, Uncommon = 50, Rare = 30, VeryRare = 10 },
   RING_P = { 10, 25, 20, 15, 10, 8, 5, 4, 2, 1 },
   PERM_TIER_P = { gold = 10, purple = 30, blue = 60 },
 
-  -- 数量（§4.4）
-  QTY = { material = 3, pack = 1, consumable = 2 },
-  QTY_CAP = { material = 8, pack = 6, consumable = 7 },
+  -- 数量（§4.4）：食物 3+档位 / 补给包 1+档位 / 草药 5×(3+档位) / 消耗品 2+档位
+  QTY = { food = 3, pack = 1, herbBase = 3, herbMul = 5, consumable = 2 },
+  QTY_CAP = { food = 8, pack = 6, herb = 40, consumable = 7 },
 
   -- 永久 buff / debuff（§5.4 / §6）
   PERM_CAP = {  -- 每项上限（按 v3.2 §5.4 表）

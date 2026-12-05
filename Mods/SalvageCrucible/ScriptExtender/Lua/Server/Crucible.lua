@@ -547,7 +547,8 @@ function SC.Crucible.OnSacrifice(characterGuid)
     if totalCount > C.DRAW.ITEM_LIMIT then
         SC.Log("sacrifice rejected: over limit " .. tostring(totalCount))
         pcall(Osi.OpenMessageBox, characterGuid,
-            "行囊内物品总件数超过单次上限 20。（本次 " .. tostring(totalCount) .. " 件）")
+            "行囊内物品总件数超过单次上限 " .. tostring(C.DRAW.ITEM_LIMIT)
+            .. "。（本次 " .. tostring(totalCount) .. " 件）")
         SC.SaveLog()
         return
     end

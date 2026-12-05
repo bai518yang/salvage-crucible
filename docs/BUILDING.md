@@ -21,6 +21,7 @@ salvage-crucible/
 │  ├─ wire_icons.py                 把 SC_Icon_* 接到 stats / RootTemplates（默认 dry-run）
 │  ├─ gen_spell_dice.py             一次性：从原版 pak 生成 SpellDice.lua + SC_ArcaneHit.txt
 │  ├─ gen_gluttony_tpl.py           一次性：重建 #17 祭品袋 RootTemplate
+│  ├─ gen_alchemy_pool.py           一次性（幂等）：从 bg3loc/_tmp_items.tsv 重建 Pools.lua 的 alchemy 段
 │  ├─ item_protection.py            一次性：给 6 个 RootTemplate 写物品保护字段
 │  ├─ tpl_icon.py                   读写单个 RootTemplate 的 Icon（lsf ↔ lsj）
 │  ├─ dds.py                        PNG → BC3/DXT5 DDS 编码器
@@ -102,6 +103,7 @@ python tools/icon_pipeline.py --write-lsf    # 强制重写 _merged.lsf（见 §
   50 张 380×380 tooltip + 50 张 144×144 手柄图标。跑完自带 277 条断言校验（DDS 头、UV 公式、TextureBank 字段、Pillow 回读）。
 - **build_pak.py** — 校验 → 打包（LSPK v18）→ 回读 → 打印 SHA256。
 - **wire_icons.py** — 默认 dry-run；`--apply` 把图标名写进 stats 与 RootTemplates，改动只允许落在 `data "Icon"` 行。
+- **gen_alchemy_pool.py** — 可重复跑：读 `bg3loc/_tmp_items.tsv`（`--items` / `$SC_ITEMS_TSV` 可覆盖），按 stat 排序重建 `Pools.lua` 的 `alchemy` 段；`--check` 只校验不写盘（两处 marker 注释之间是生成区，不要手改）。
 
 一次性生成器（`gen_spell_dice.py` / `gen_gluttony_tpl.py` / `item_protection.py`）产出已经提交在仓库里，
 平时重建**不需要**运行；它们需要原版游戏数据或 LSLib，且只在对应内容要改时才用。
