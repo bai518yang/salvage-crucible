@@ -107,14 +107,17 @@ function SC.Gift.OnLongRest(restedGuid)
         local lv = giftLevel(member)
         SC.Log("gift: member " .. tostring(member) .. " lv=" .. tostring(lv))
         if lv > 0 then
+            local per = (SC.Consts and SC.Consts.GIFT and SC.Consts.GIFT.PER_STACK) or 3
+            local count = per * lv
             local gave = 0
-            for _ = 1, lv do
+            for _ = 1, count do
                 local e = grantOne(pool, member)
                 if e then
                     gave = gave + 1
                     total = total + 1
                     SC.Log("gift: " .. tostring(e.stat) .. " (" .. tostring(e.rarity)
-                        .. ") -> " .. tostring(member) .. " lv=" .. tostring(lv))
+                        .. ") -> " .. tostring(member) .. " lv=" .. tostring(lv)
+                        .. " x" .. tostring(gave) .. "/" .. tostring(count))
                 end
             end
             if gave == 0 then

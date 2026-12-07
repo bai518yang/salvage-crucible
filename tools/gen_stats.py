@@ -251,9 +251,26 @@ DESIGNS = [
     dict(idx=1, tier="gold", name="战争掌控", cap=1, kind="levels",
          # 0.97.0（2026-11-30 用户改设计，数值由用户指定）：
          #   武器攻击掷骰优势；武器攻击的伤害骰（基础骰 + 本效果的额外骰）逐颗掷两次取高后相加；
-         #   近战（含徒手，消耗动作）：额外 1d6 挥砍 + 1d6 穿刺 + 1d6 钝击，每个攻击动作 1 次；
-         #   远程（含投掷，主手，非借机/反应）：额外 1d6 穿刺，每次攻击都触发（二打/加速逐击触发）；
+         #   近战（消耗动作）：额外 1d6 挥砍 + 1d6 穿刺 + 1d6 钝击，每个攻击动作 1 次；
+         #   远程（主手，非借机/反应）：额外 1d6 穿刺，每次攻击都触发（二打/加速逐击触发）；
          #   不含副手远程（RangedOffHandWeaponAttack）、不含反应攻击。
+         # 2026-12-07 用户强化（本次）：
+         #   近战武器：上述三段各「1d6 + 熟练加值」（三段各加一次，不是只加一次）；
+         #   徒手：1d4×3 → 1d6×3，**不获得熟练加值**（每次打击，含额外攻击/疾风连击）；
+         #   远程武器：1d6 → 1d6 + 熟练加值；
+         #   投掷（含附赠投掷）：三段各 1d4 → 每段 1d4 + 熟练加值。
+         # 写法依据（都在原版 stats 里有先例，但「骰 + ProficiencyBonus 同参数」是组合式，待实测）：
+         #   * `CharacterWeaponDamage(2d4+1, Fire)`（Gustav.pak Status_BOOST.txt :: GOB_DROWCOM_BUFF）
+         #     —— 伤害参数可写「骰 + 固定值」；
+         #   * `DamageBonus(ProficiencyBonus, Fire, false)`
+         #     （Gustav.pak Status_BOOST.txt :: MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE）
+         #     —— ProficiencyBonus 可作数值表达式；`TAD_PeaceBreaker`（PassiveData）里
+         #     `RollBonus(Attack,ProficiencyBonus)` 也证明被动 Boost 可用。
+         #   * 组合式 `CharacterWeaponDamage(1d6+ProficiencyBonus,Type)` 没有完全一致的原版条目，
+         #     **待进游戏实测**。若解析失败，退化为每段单独一条
+         #     `CharacterWeaponDamage(ProficiencyBonus,Type)`（原版 `CharacterWeaponDamage(2, Acid)` 证明
+         #     第一参数可以是非骰数值），即把下面的 `1d6+ProficiencyBonus` 拆成 `1d6` + `ProficiencyBonus`
+         #     两条 functor；三段仍然各加一次。
          # 实现依据（已实测）：
          #   * Reroll(MeleeWeaponDamage,20,false) 近战有效，且会连同 CharacterWeaponDamage 加的骰一起重掷
          #   * Reroll(RangedWeaponDamage,...) 远程无效；远程用 IF(AttackingWithRangedWeapon(...)):Reroll(Damage,20,false)
@@ -264,30 +281,35 @@ DESIGNS = [
                           "IF(AttackingWithRangedWeapon(context.Source)):Reroll(Damage,20,false);"
                           "IF(IsMeleeUnarmedAttack()):Reroll(Damage,20,false);"
                           "IF(IsAttackType(AttackType.MeleeWeaponAttack) and HasUseCosts('ActionPoint', true)):"
-                          "CharacterWeaponDamage(1d6,Slashing);"
+                          "CharacterWeaponDamage(1d6+ProficiencyBonus,Slashing);"
                           "IF(IsAttackType(AttackType.MeleeWeaponAttack) and HasUseCosts('ActionPoint', true)):"
-                          "CharacterWeaponDamage(1d6,Piercing);"
+                          "CharacterWeaponDamage(1d6+ProficiencyBonus,Piercing);"
                           "IF(IsAttackType(AttackType.MeleeWeaponAttack) and HasUseCosts('ActionPoint', true)):"
-                          "CharacterWeaponDamage(1d6,Bludgeoning);"
-                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d4,Slashing);"
-                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d4,Piercing);"
-                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d4,Bludgeoning);"
+                          "CharacterWeaponDamage(1d6+ProficiencyBonus,Bludgeoning);"
+                          # 徒手：1d6×3，明确不加 ProficiencyBonus
+                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d6,Slashing);"
+                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d6,Piercing);"
+                          "IF(IsMeleeUnarmedAttack()):CharacterUnarmedDamage(1d6,Bludgeoning);"
                           "IF(AttackingWithRangedWeapon(context.Source)"
                           " and not IsAttackType(AttackType.RangedOffHandWeaponAttack)"
                           " and not IsReactionAttack(context.Source)):"
-                          "CharacterWeaponDamage(1d6,Piercing);"
+                          "CharacterWeaponDamage(1d6+ProficiencyBonus,Piercing);"
                           "IF((IsRangedUnarmedAttack() or SpellId('Throw_FrenziedThrow'))"
                           " and not IsReactionAttack(context.Source)):"
-                          "CharacterWeaponDamage(1d4,Slashing);"
+                          "CharacterWeaponDamage(1d4+ProficiencyBonus,Slashing);"
                           "IF((IsRangedUnarmedAttack() or SpellId('Throw_FrenziedThrow'))"
                           " and not IsReactionAttack(context.Source)):"
-                          "CharacterWeaponDamage(1d4,Piercing);"
+                          "CharacterWeaponDamage(1d4+ProficiencyBonus,Piercing);"
                           "IF((IsRangedUnarmedAttack() or SpellId('Throw_FrenziedThrow'))"
                           " and not IsReactionAttack(context.Source)):"
-                          "CharacterWeaponDamage(1d4,Bludgeoning);"
+                          "CharacterWeaponDamage(1d4+ProficiencyBonus,Bludgeoning);"
                           "IF(IsRangedUnarmedAttack() or SpellId('Throw_FrenziedThrow')):"
                           "Reroll(RangedUnarmedDamage,20,false)"),
-         desc=lambda n: "武器攻击掷骰优势；伤害骰优势；近战武器、徒手攻击、远程武器、投掷附带额外伤害。"),
+         desc=lambda n: ("武器攻击掷骰优势；伤害骰优势。"
+                         "近战武器（消耗动作，每攻击动作 1 次）：挥砍/穿刺/钝击每段 +1d6+熟练加值；"
+                         "徒手（每次打击）：挥砍/穿刺/钝击各 +1d6，不获得熟练加值；"
+                         "远程武器（每次攻击，副手/借机/反应不触发）：+1d6+熟练加值穿刺；"
+                         "投掷（含附赠投掷）：挥砍/穿刺/钝击每段 +1d4+熟练加值。")),
     dict(idx=2, tier="gold", name="奥术掌控", cap=1, kind="levels",
          # 0.46.0：优势限定为"法术攻击掷骰"（原版 Advantage 只有 AttackRoll 这一档，
          # 会连武器攻击一起加成，所以用 IsSpellAttack() 做条件）。
@@ -295,8 +317,35 @@ DESIGNS = [
          # 0.50.0：加 not IsCantrip()，把戏法排除（原版常见写法：`not IsCantrip()` 用于 Conditions）。
          # 0.60.0：按用户 2026-11-29 的新设计 —— 优势 + 所有豁免法术 DC +2
          #         （附加伤害改为 (M d N)/2，由脚本侧改）
-         boost=lambda n: "IF(IsSpellAttack() and not IsCantrip()):Advantage(AttackRoll);SpellSaveDC(2)",
-         desc=lambda n: "法术攻击掷骰优势（戏法无效）；豁免DC +2；每次施法对每个目标，首次伤害额外附加该法术伤害骰半数。"),
+         # 2026-12-07 用户强化（本次）：
+         #   豁免 DC：固定 +2 → + 熟练加值（上限 +5）。
+         #   附加伤害：角色等级 ≤10 → 半骰（M d N 掷出后减半、向下取整）；
+         #             角色等级 ≥11 → 完整 M d N。脚本在 Server/ArcaneDice.lua 结算。
+         # 正式版写法（回退用）：`SpellSaveDC(ProficiencyBonus);SpellSaveDC(-max(0,ProficiencyBonus-5))`
+         #   = PB - max(0, PB-5) = min(PB, 5)。三段都有原版先例：
+         #   * SpellSaveDC 常量：MAG_ArcaneEnchantment_Passive（Gustav.pak Passive.txt）等；
+         #   * SpellSaveDC 负值：ALCH_OIL_WIZARDSBANE_CONDITION（Shared.pak Status_BOOST.txt）；
+         #   * ProficiencyBonus 作数值：MAG_LEGENDARY_CHROMATIC_ATTUNEMENT_FIRE
+         #     （Gustav.pak Status_BOOST.txt，`DamageBonus(ProficiencyBonus, Fire, false)`）；
+         #   * max()：ACCURSED_SPECTER（GustavX.pak Status_BOOST.txt，
+         #     `DamageBonus(max(0, Owner.CharismaModifier))`）。
+         #   但 `SpellSaveDC(ProficiencyBonus)` 没有完全一致的原版条目 → **待进游戏实测**。
+         #   若解析失败，退化为按等级分支（13 级起 PB 已是 +5，所以 >12 直接给 5）：
+         #   `IF(CharacterLevelGreaterThan(12)):SpellSaveDC(5);`
+         #   `IF(not CharacterLevelGreaterThan(12)):SpellSaveDC(ProficiencyBonus)`
+         # 2026-12-08 用户决定：DC 固定 +3（被动常量，已实测可显示）。
+         # 等级分支/隐藏变体/状态三种方案都因"读不到角色等级"或"SpellSaveDC 不认变量"作废。
+         boost=lambda n: ("IF(IsSpellAttack() and not IsCantrip()):Advantage(AttackRoll);"
+                          "SpellSaveDC(3);"
+                          # PB 桥接：引擎把熟练加值写进自定义行动资源，脚本读它决定半骰/完整骰。
+                          # 依据：ActionResource(名字, 表达式, 0) 接受数值表达式（原版 ActionResource 用法）。
+                          # 2026-12-08 最终方案：`CharacterLevelGreaterThan` 在 Boosts 里可用
+                          # （5eSpells mod 同款写法），所以用「条件式资源标记」传给脚本：
+                          # 等级 ≥9（即熟练加值 ≥+4）时把 SCR_ArcPB 写成 1，脚本据此用完整骰。
+                          "IF(CharacterLevelGreaterThan(8)):ActionResource(SCR_ArcPB, 1, 0)"),
+         desc=lambda n: ("法术攻击掷骰优势（戏法无效）；豁免难度 +3；"
+                         "每次施法对每个目标，首次伤害额外附加该法术主伤害骰："
+                         "10 级及以下减半（向下取整），11 级及以上完整；固定加值不计入。")),
     dict(idx=3, tier="gold", name="元素掌控", cap=1, kind="levels",
          # 设计 §5.4 #3：攻击掷骰（武器/法术）-2；消耗动作的攻击命中时，
          # 额外造成 10 种元素各 1 点（火/寒/雷/酸/雷鸣/光耀/暗蚀/力场/毒素/心灵）。
@@ -305,11 +354,24 @@ DESIGNS = [
          # OnCast 上下文，用在伤害 Boosts 里是否可评估尚未实测（失败表现：只有 -2、没有元素伤害）。
          # 0.43.0：加 IsSpell()（魔法飞弹没有攻击骰 → IsAttack() 恒假；豁免类伤害法术同理），
          # 判定方式与 #9 元素亲和一致；HasUseCosts 仍保留，用来排除附赠动作的法术。
+         # 2026-12-07 用户强化（本次）：每种元素伤害 1 → 1 + floor(角色等级 / 8)
+         #   （1-7 级 1；8-15 级 2；16-23 级 3；24+ 级 4）。
+         # 写法：`DamageBonus(1+Level/8,X)`。
+         #   * `Level` 在被动 Boost 里有原版先例：Tough（Shared.pak Passive.txt）`IncreaseMaxHP(Level*2)`；
+         #   * `DamageBonus(<表达式>,X)` 有原版先例：SCL_SHADOW_CURSE_UNDEAD_NEW（Gustav.pak
+         #     Status_POLYMORPHED.txt）`DamageBonus(2d4+2,Necrotic)`；
+         #   * 但 `Level/8` 的取整行为没有完全一致先例 → **待进游戏实测**（重点看 7/8、15/16、23/24 级边界）。
+         #   若取整不可靠，退化为阈值分支（每档各 +1，逐级累加，保证 floor 语义）：
+         #   `DamageBonus(1,X);IF(CharacterLevelGreaterThan(7)):DamageBonus(1,X);`
+         #   `IF(CharacterLevelGreaterThan(15)):DamageBonus(1,X);`
+         #   `IF(CharacterLevelGreaterThan(23)):DamageBonus(1,X)`
          boost=lambda n: ";".join(
              ["RollBonus(Attack,-2)"] +
-             ["IF((IsAttack() or IsSpell()) and HasUseCosts('ActionPoint', true) and not AnyEntityIsItem()):DamageBonus(1,%s)" % e
+             ["IF((IsAttack() or IsSpell()) and HasUseCosts('ActionPoint', true) and not AnyEntityIsItem()):DamageBonus(1+Level/8,%s)" % e
               for e, _cn in ELEMENTS]),
-         desc=lambda n: ("攻击掷骰 -2；消耗动作的攻击或法术命中时，额外造成 10 种元素各 1 点伤害"
+         desc=lambda n: ("攻击掷骰 -2；消耗动作的攻击或法术命中时，额外造成 10 种元素伤害，"
+                         "每种 1 + 角色等级 ÷ 8 点（向下取整：1-7 级 1 点，8-15 级 2 点，"
+                         "16-23 级 3 点，24 级及以上 4 点）"
                          "（火/寒/雷/酸/雷鸣/光耀/暗蚀/力场/毒素/心灵）。")),
     dict(idx=4, tier="purple", name="属性血脉", cap=6, kind="variants",
          variants=[dict(boost="Ability(%s, 1)" % a, label="属性血脉（%s）" % cn, cn=cn,
@@ -347,17 +409,24 @@ DESIGNS = [
          # 设计 §5.4 #9：攻击命中额外 1d6 随机元素；每长休刷新元素。
          # 用户要求（2026-11-29）：角色面板只显示一个名字「元素亲和」，
          # 描述随当日元素变化 → 10 条**可见**被动共用同一个 DisplayName 句柄，
-         # 各自带自己的描述 + 自己的 boost；任意时刻身上只有一条（长休时整条替换）。
-         # boost 是原版 Hex / Curse_ExtraDamage 同款：IF(IsAttack()):DamageBonus(1d6,元素)。
-         # 2026-11-29 实测：魔法飞弹（Projectile_MagicMissile，SpellType=Projectile、
-         # 没有 SpellRoll/攻击骰）不算 IsAttack()，所以条件补上 IsSpell()
-         # —— 原版「强效塑能」EmpoweredEvocation 就是 IF(IsSpell() and IsSpellSchool(...)):DamageBonus，
-         # 说明法术伤害结算里 IsSpell() 为真（魔法飞弹也能吃到）。
+         # 各自带自己的描述 + 自己的伤害来源；任意时刻身上只有一条（长休时整条替换）。
+         #
+         # 2026-12-07 用户要求：改成「至圣斩同构」的引擎管线 rider，
+         # 让这 1d6 也能诱导其它附伤：
+         #   StatsFunctorContext "OnDamage" + StatsFunctors DealDamage(...)
+         # 暴击翻倍：原名 DamageBonus 会随暴击翻倍，改成独立伤害实例后默认不翻倍，
+         # 所以按 DamageFlags.Critical 显式分两支打 2d6 / 1d6。
+         # 条件沿用旧的 IsAttack() or IsSpell()（魔法飞弹这类非攻击法术也要吃到）。
+         functor_context="OnDamage",
+         conditions="IsAttack() or IsSpell()",
          variants=[dict(element=e, cn=cn,
-                        boost="IF(IsAttack() or IsSpell()):DamageBonus(1d6,%s)" % e,
-                        desc="攻击或法术命中时额外造成 1d6 %s伤害；每长休随机刷新元素。" % cn)
+                        # 2026-12-07 实测：引擎对 rider 的 DealDamage 会按暴击自动翻倍
+                        # （暴击时写 2d6 会变成 4d6），所以这里只写基础 1d6，
+                        # 暴击翻倍交给引擎 —— 普通 1d6 / 暴击 2d6。
+                        stats_functors="DealDamage(1d6,%s,Magical)" % e,
+                        desc="攻击或法术命中时额外造成 1d6 %s伤害（暴击翻倍）；每长休随机刷新元素。" % cn)
                    for e, cn in ELEMENTS],
-         desc=lambda n: "攻击或法术命中时额外造成 1d6 随机元素伤害；每长休随机刷新元素。"),
+         desc=lambda n: "攻击或法术命中时额外造成 1d6 随机元素伤害（暴击翻倍）；每长休随机刷新元素。"),
     dict(idx=10, tier="purple", name="混沌浪潮", cap=1, kind="levels",
          # 0.185.0：回到反应实现（被动路线实测打不断施法）。
          # 反应界面无法隐藏，也无法在数据里锁死“不可询问”；改由脚本强制偏好为“自动”。
@@ -378,10 +447,10 @@ DESIGNS = [
                                   for i in range(2, n + 2)),
          desc=lambda n: ("额外获得 " + "、".join(str(i) for i in range(2, n + 2))
                          + " 环各 1 个法术位。")),
-    dict(idx=13, tier="blue", name="猎人直觉", cap=4, kind="levels",
+    dict(idx=13, tier="blue", name="猎人直觉", cap=5, kind="levels",
          # 非法术攻击命中 → 目标叠「猎印」（每人独立，上限 = 本 buff 等级）；
-         # 每层使该持有者的非法术攻击伤害 +1。伤害走 ArcaneDice 同款“伤害载体状态”。
-         desc=lambda n: "非法术攻击命中时给目标叠 1 层「猎印」（上限 %d 层）；每层使来自你的攻击伤害 +1。" % n),
+         # 每层使该持有者的非法术攻击伤害 +2（2026-12-07 用户调整：上限 5 层 / 每层 +2）。
+         desc=lambda n: "非法术攻击命中时给目标叠 1 层「猎印」（上限 %d 层）；每层使来自你的攻击伤害 +2。" % n),
     dict(idx=14, tier="blue", name="死亡抗拒", cap=1, kind="levels",
          desc=lambda n: "每长休一次，倒地时以 1 点生命站起。"),
     dict(idx=16, tier="blue", name="学识渊博", cap=5, kind="variants", detail="skill",
@@ -517,6 +586,13 @@ def main():
                              ('Icon', ICON), ('Properties', 'Highlighted')]
                     if v.get("boost"):
                         entry.append(('Boosts', v["boost"]))
+                    # 2026-12-07：元素变体也支持 OnDamage functor（#8 元素亲和改成 rider）
+                    if d.get("conditions"):
+                        entry.append(('Conditions', d["conditions"]))
+                    if d.get("functor_context"):
+                        entry.append(('StatsFunctorContext', d["functor_context"]))
+                    if v.get("stats_functors"):
+                        entry.append(('StatsFunctors', v["stats_functors"]))
                     stats.append(entry)
                     fields = ['id = "%s"' % pid,
                               'element = "%s"' % v["element"],
@@ -671,17 +747,17 @@ def main():
             lua.append("    } },")
         lua.append("  },")
 
-    # ---- #13 猎印：8 槽位 × 4 级（可见 + 隐藏）；描述按槽位/等级分开以便运行时写入角色名 ----
+    # ---- #13 猎印：8 槽位 × 5 级（可见 + 隐藏）；描述按槽位/等级分开以便运行时写入角色名 ----
     hunt_name = H.next()
-    hunt_descs = [[H.next() for _ in range(4)] for _ in range(8)]
+    hunt_descs = [[H.next() for _ in range(5)] for _ in range(8)]
     loca.append((hunt_name, "猎印"))
     for s in range(8):
-        for lv in range(4):
+        for lv in range(5):
             loca.append((hunt_descs[s][lv],
-                         "LV %d，非法术攻击额外造成 %d 点伤害" % (lv + 1, lv + 1)))
+                         "LV %d，非法术攻击额外造成 %d 点伤害" % (lv + 1, (lv + 1) * 2)))
     hunter_statuses = []
     for s in range(1, 9):
-        for lv in range(1, 5):
+        for lv in range(1, 6):
             for prefix, extra in (("SCR_HUNT_S", "DisableOverhead;DisableCombatlog"),
                                   ("SCR_AIM_S", "DisableOverhead;DisableCombatlog;DisablePortraitIndicator")):
                 sid = "%s%d_%d" % (prefix, s, lv)

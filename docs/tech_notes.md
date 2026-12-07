@@ -293,3 +293,46 @@ path 型小图用 **legacy DXT5 header**（`mips=1`、`mipcount=1`、`flags 0xA1
 长期使用从未崩过；只有这次把整段汇总（含名字、次数、概率、致命说明）塞进一个框才复现。
 
 **另外**：`SC.Fatal.Resolve` 现在返回 `text, member, debuffId` 三个值——判定逻辑一字未改，只是让调用方能取到被升级的 debuff 名。
+
+## 十八、奖励子池与概率的离线校验（1.0.5 / 1.0.6）
+
+- **`tools/check_tables.py`**：把设计稿 §4.2 / §4.3 的期望值写成断言，从 `Consts.P0/P1/TIER_Q/RARITY_P`
+  复算「6 档条件概率 / 真实每抽（×0.95）/ 稀有度真实每抽 / 数量表」，并打印池子条目数
+  （supplies 9 / alchemy 84 / consumables 195→164）。改任何概率常数后**先跑它**再进游戏。
+- **`tools/gen_alchemy_pool.py`**：从物品索引 dump（`--items` 或 `SC_ITEMS_TSV`）生成炼金材料池，幂等，
+  `--check` 只校验是否最新。仓库里已提交生成结果，平时不需要跑。
+- **改 cap 要配迁移**：被动是挂在角色身上的实体，只改常量不会收回旧层。1.0.6 在上限 10→5 时，
+  由 `IronStacks` 启动 3 秒后清理 `SCR_PB_12_6..10`。以后任何「降上限」都必须做同类迁移，否则旧层会与新层叠加。
+- **生成器增删等级会让 loca 句柄整体顺移**（`H.next()` 递增），导致 stats/localization 大面积 diff；
+  这是正常的，`stat id` 不变、不影响存档，review 时看 id 而不是行号。
+
+## 十九、角色等级 / 熟练加值取不到，怎么绕过（2026-12-08 实测）
+
+### 19.1 全部失败的读取方式
+
+| 方式 | 结果 |
+|---|---|
+| `Osi.GetLevel(guid)` | nil |
+| `Ext.Entity.Get(guid).Stats.Level` | nil |
+| `Osi.GetProficiencyBonus` | 函数不存在 |
+| 被动 Boosts `SpellSaveDC(Level)` / `SpellSaveDC(ProficiencyBonus)` | 不生效（tooltip 无加成） |
+| `ActionResource(R, ProficiencyBonus, 0)` / `(R, Level, 0)` / `(R, Owner.ProficiencyBonus, 0)` / `(R, Owner.Level, 0)` | 资源值 = 0（只有常量生效，如 `ActionResource(R, 2, 0)`） |
+
+### 19.2 可用的替代通道
+
+- **`CharacterLevelGreaterThan(n)` 在被动 Boosts 里可用**（证据：5eSpells mod 的 `elementalaffinity.Boosts` 用了 `IF(... and CharacterLevelGreaterThan(4)):CharacterWeaponDamage(...)`）。
+- 因此把「等级条件」做成**布尔标记资源**，脚本读 0/1：
+  `IF(CharacterLevelGreaterThan(8)):ActionResource(SCR_ArcPB, 1, 0)` → 脚本 `Osi.GetActionResourceValuePersonal(guid,"SCR_ArcPB",0)`。
+- **`Level` 在 `DamageBonus(...)` 里可用**（元素掌控 `DamageBonus(1+Level/8, X)` 实测 4 级 = 1 点，取整正确）。
+
+### 19.3 分工规律
+
+| 变量 | 能用的位置 |
+|---|---|
+| `Level` | `DamageBonus(...)` 等数值表达式；**不能**用于 `SpellSaveDC(...)`、`ActionResource(...)` |
+| `ProficiencyBonus` | `DamageBonus(...)`、`RollBonus(...)`（原版先例）；`SpellSaveDC` / `ActionResource` 里不行 |
+| `CharacterLevelGreaterThan(n)` | 被动 `Boosts` 的 IF 条件（推荐用它把等级判断交给引擎） |
+
+### 19.4 暴击翻倍
+
+`OnDamage` functor 的 `DealDamage` 会**被引擎按暴击自动翻倍**：写 `1d6` 暴击就是 `2d6`；自己再写 `IF(Critical):2d6` 会变成 4d6（踩过）。

@@ -120,12 +120,16 @@
   <content contentuid="h5c1a0000000000000000000000000240" version="1">开启后，消耗品抽取与「熔炉馈赠」可能抽到 Mystra's Scrolls 的物品。默认关闭。</content>
   <content contentuid="h5c1a0000000000000000000000000241" version="1">5E EXPANSION</content>
   <content contentuid="h5c1a0000000000000000000000000242" version="1">开启后，消耗品抽取可能抽到 5E EXPANSION 的物品。默认关闭。</content>
+  <content contentuid="h5c1a0000000000000000000000000003b" version="1">熔炉测试：元素亲和</content>
+  <content contentuid="h5c1a0000000000000000000000000003c" version="1">测试用：获得「元素亲和」（随机元素）。仅测试版存在。</content>
+  <content contentuid="h5c1a0000000000000000000000000ff0" version="1">奥术熟练</content>
+  <content contentuid="h5c1a0000000000000000000000000ff1" version="1">内部用：记录角色熟练加值，供奥术掌控判定半骰/完整骰。</content>
   <content contentuid="h5c1a0000000000000000000000000041" version="1">战争掌控</content>
-  <content contentuid="h5c1a0000000000000000000000000042" version="1">武器攻击掷骰优势；伤害骰优势；近战武器、徒手攻击、远程武器、投掷附带额外伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000042" version="1">武器攻击掷骰优势；伤害骰优势。近战武器（消耗动作，每攻击动作 1 次）：挥砍/穿刺/钝击每段 +1d6+熟练加值；徒手（每次打击）：挥砍/穿刺/钝击各 +1d6，不获得熟练加值；远程武器（每次攻击，副手/借机/反应不触发）：+1d6+熟练加值穿刺；投掷（含附赠投掷）：挥砍/穿刺/钝击每段 +1d4+熟练加值。</content>
   <content contentuid="h5c1a0000000000000000000000000043" version="1">奥术掌控</content>
-  <content contentuid="h5c1a0000000000000000000000000044" version="1">法术攻击掷骰优势（戏法无效）；豁免DC +2；每次施法对每个目标，首次伤害额外附加该法术伤害骰半数。</content>
+  <content contentuid="h5c1a0000000000000000000000000044" version="1">法术攻击掷骰优势（戏法无效）；豁免难度 +3；每次施法对每个目标，首次伤害额外附加该法术主伤害骰：10 级及以下减半（向下取整），11 级及以上完整；固定加值不计入。</content>
   <content contentuid="h5c1a0000000000000000000000000045" version="1">元素掌控</content>
-  <content contentuid="h5c1a0000000000000000000000000046" version="1">攻击掷骰 -2；消耗动作的攻击或法术命中时，额外造成 10 种元素各 1 点伤害（火/寒/雷/酸/雷鸣/光耀/暗蚀/力场/毒素/心灵）。</content>
+  <content contentuid="h5c1a0000000000000000000000000046" version="1">攻击掷骰 -2；消耗动作的攻击或法术命中时，额外造成 10 种元素伤害，每种 1 + 角色等级 ÷ 8 点（向下取整：1-7 级 1 点，8-15 级 2 点，16-23 级 3 点，24 级及以上 4 点）（火/寒/雷/酸/雷鸣/光耀/暗蚀/力场/毒素/心灵）。</content>
   <content contentuid="h5c1a0000000000000000000000000047" version="1">属性血脉 1</content>
   <content contentuid="h5c1a0000000000000000000000000048" version="1">已随机获得 1 项属性 +1。</content>
   <content contentuid="h5c1a0000000000000000000000000049" version="1">属性血脉 2</content>
@@ -213,16 +217,16 @@
   <content contentuid="h5c1a000000000000000000000000009b" version="1">龙皮血脉 3</content>
   <content contentuid="h5c1a000000000000000000000000009c" version="1">AC +6。</content>
   <content contentuid="h5c1a000000000000000000000000009d" version="1">元素亲和</content>
-  <content contentuid="h5c1a000000000000000000000000009e" version="1">攻击或法术命中时额外造成 1d6 强酸伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a000000000000000000000000009f" version="1">攻击或法术命中时额外造成 1d6 寒冷伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a0" version="1">攻击或法术命中时额外造成 1d6 火焰伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a1" version="1">攻击或法术命中时额外造成 1d6 力场伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a2" version="1">攻击或法术命中时额外造成 1d6 闪电伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a3" version="1">攻击或法术命中时额外造成 1d6 黯蚀伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a4" version="1">攻击或法术命中时额外造成 1d6 毒素伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a5" version="1">攻击或法术命中时额外造成 1d6 心灵伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a6" version="1">攻击或法术命中时额外造成 1d6 光耀伤害；每长休随机刷新元素。</content>
-  <content contentuid="h5c1a00000000000000000000000000a7" version="1">攻击或法术命中时额外造成 1d6 雷鸣伤害；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a000000000000000000000000009e" version="1">攻击或法术命中时额外造成 1d6 强酸伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a000000000000000000000000009f" version="1">攻击或法术命中时额外造成 1d6 寒冷伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a0" version="1">攻击或法术命中时额外造成 1d6 火焰伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a1" version="1">攻击或法术命中时额外造成 1d6 力场伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a2" version="1">攻击或法术命中时额外造成 1d6 闪电伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a3" version="1">攻击或法术命中时额外造成 1d6 黯蚀伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a4" version="1">攻击或法术命中时额外造成 1d6 毒素伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a5" version="1">攻击或法术命中时额外造成 1d6 心灵伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a6" version="1">攻击或法术命中时额外造成 1d6 光耀伤害（暴击翻倍）；每长休随机刷新元素。</content>
+  <content contentuid="h5c1a00000000000000000000000000a7" version="1">攻击或法术命中时额外造成 1d6 雷鸣伤害（暴击翻倍）；每长休随机刷新元素。</content>
   <content contentuid="h5c1a00000000000000000000000000a8" version="1">奥术共振 1</content>
   <content contentuid="h5c1a00000000000000000000000000a9" version="1">额外获得 2 环各 1 个法术位。</content>
   <content contentuid="h5c1a00000000000000000000000000aa" version="1">奥术共振 2</content>
@@ -248,154 +252,164 @@
   <content contentuid="h5c1a00000000000000000000000000be" version="1">坚韧刻印 5</content>
   <content contentuid="h5c1a00000000000000000000000000bf" version="1">最大 HP +50。</content>
   <content contentuid="h5c1a00000000000000000000000000c0" version="1">猎人直觉 1</content>
-  <content contentuid="h5c1a00000000000000000000000000c1" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 1 层）；每层使来自你的攻击伤害 +1。</content>
+  <content contentuid="h5c1a00000000000000000000000000c1" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 1 层）；每层使来自你的攻击伤害 +2。</content>
   <content contentuid="h5c1a00000000000000000000000000c2" version="1">猎人直觉 2</content>
-  <content contentuid="h5c1a00000000000000000000000000c3" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 2 层）；每层使来自你的攻击伤害 +1。</content>
+  <content contentuid="h5c1a00000000000000000000000000c3" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 2 层）；每层使来自你的攻击伤害 +2。</content>
   <content contentuid="h5c1a00000000000000000000000000c4" version="1">猎人直觉 3</content>
-  <content contentuid="h5c1a00000000000000000000000000c5" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 3 层）；每层使来自你的攻击伤害 +1。</content>
+  <content contentuid="h5c1a00000000000000000000000000c5" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 3 层）；每层使来自你的攻击伤害 +2。</content>
   <content contentuid="h5c1a00000000000000000000000000c6" version="1">猎人直觉 4</content>
-  <content contentuid="h5c1a00000000000000000000000000c7" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 4 层）；每层使来自你的攻击伤害 +1。</content>
-  <content contentuid="h5c1a00000000000000000000000000c8" version="1">死亡抗拒</content>
-  <content contentuid="h5c1a00000000000000000000000000c9" version="1">每长休一次，倒地时以 1 点生命站起。</content>
-  <content contentuid="h5c1a00000000000000000000000000ca" version="1">熔炉馈赠 1</content>
-  <content contentuid="h5c1a00000000000000000000000000cb" version="1">每长休多获得 1 件消耗品。</content>
-  <content contentuid="h5c1a00000000000000000000000000cc" version="1">熔炉馈赠 2</content>
-  <content contentuid="h5c1a00000000000000000000000000cd" version="1">每长休多获得 2 件消耗品。</content>
-  <content contentuid="h5c1a00000000000000000000000000ce" version="1">熔炉馈赠 3</content>
-  <content contentuid="h5c1a00000000000000000000000000cf" version="1">每长休多获得 3 件消耗品。</content>
-  <content contentuid="h5c1a00000000000000000000000000d0" version="1">学识渊博 1</content>
-  <content contentuid="h5c1a00000000000000000000000000d1" version="1">每层使随机技能加值 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000d2" version="1">学识渊博 2</content>
+  <content contentuid="h5c1a00000000000000000000000000c7" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 4 层）；每层使来自你的攻击伤害 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000c8" version="1">猎人直觉 5</content>
+  <content contentuid="h5c1a00000000000000000000000000c9" version="1">非法术攻击命中时给目标叠 1 层「猎印」（上限 5 层）；每层使来自你的攻击伤害 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000ca" version="1">死亡抗拒</content>
+  <content contentuid="h5c1a00000000000000000000000000cb" version="1">每长休一次，倒地时以 1 点生命站起。</content>
+  <content contentuid="h5c1a00000000000000000000000000cc" version="1">熔炉馈赠 1</content>
+  <content contentuid="h5c1a00000000000000000000000000cd" version="1">每长休多获得 1 件消耗品。</content>
+  <content contentuid="h5c1a00000000000000000000000000ce" version="1">熔炉馈赠 2</content>
+  <content contentuid="h5c1a00000000000000000000000000cf" version="1">每长休多获得 2 件消耗品。</content>
+  <content contentuid="h5c1a00000000000000000000000000d0" version="1">熔炉馈赠 3</content>
+  <content contentuid="h5c1a00000000000000000000000000d1" version="1">每长休多获得 3 件消耗品。</content>
+  <content contentuid="h5c1a00000000000000000000000000d2" version="1">学识渊博 1</content>
   <content contentuid="h5c1a00000000000000000000000000d3" version="1">每层使随机技能加值 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000d4" version="1">学识渊博 3</content>
+  <content contentuid="h5c1a00000000000000000000000000d4" version="1">学识渊博 2</content>
   <content contentuid="h5c1a00000000000000000000000000d5" version="1">每层使随机技能加值 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000d6" version="1">学识渊博 4</content>
+  <content contentuid="h5c1a00000000000000000000000000d6" version="1">学识渊博 3</content>
   <content contentuid="h5c1a00000000000000000000000000d7" version="1">每层使随机技能加值 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000d8" version="1">学识渊博 5</content>
+  <content contentuid="h5c1a00000000000000000000000000d8" version="1">学识渊博 4</content>
   <content contentuid="h5c1a00000000000000000000000000d9" version="1">每层使随机技能加值 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000da" version="1">熟练刻印（运动）</content>
-  <content contentuid="h5c1a00000000000000000000000000db" version="1">运动 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000dc" version="1">熟练刻印（杂技）</content>
-  <content contentuid="h5c1a00000000000000000000000000dd" version="1">杂技 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000de" version="1">熟练刻印（巧手）</content>
-  <content contentuid="h5c1a00000000000000000000000000df" version="1">巧手 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000e0" version="1">熟练刻印（隐匿）</content>
-  <content contentuid="h5c1a00000000000000000000000000e1" version="1">隐匿 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000e2" version="1">熟练刻印（奥秘）</content>
-  <content contentuid="h5c1a00000000000000000000000000e3" version="1">奥秘 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000e4" version="1">熟练刻印（历史）</content>
-  <content contentuid="h5c1a00000000000000000000000000e5" version="1">历史 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000e6" version="1">熟练刻印（调查）</content>
-  <content contentuid="h5c1a00000000000000000000000000e7" version="1">调查 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000e8" version="1">熟练刻印（自然）</content>
-  <content contentuid="h5c1a00000000000000000000000000e9" version="1">自然 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000ea" version="1">熟练刻印（宗教）</content>
-  <content contentuid="h5c1a00000000000000000000000000eb" version="1">宗教 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000ec" version="1">熟练刻印（驯兽）</content>
-  <content contentuid="h5c1a00000000000000000000000000ed" version="1">驯兽 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000ee" version="1">熟练刻印（洞悉）</content>
-  <content contentuid="h5c1a00000000000000000000000000ef" version="1">洞悉 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000f0" version="1">熟练刻印（医药）</content>
-  <content contentuid="h5c1a00000000000000000000000000f1" version="1">医药 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000f2" version="1">熟练刻印（察觉）</content>
-  <content contentuid="h5c1a00000000000000000000000000f3" version="1">察觉 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000f4" version="1">熟练刻印（生存）</content>
-  <content contentuid="h5c1a00000000000000000000000000f5" version="1">生存 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000f6" version="1">熟练刻印（欺瞒）</content>
-  <content contentuid="h5c1a00000000000000000000000000f7" version="1">欺瞒 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000f8" version="1">熟练刻印（威吓）</content>
-  <content contentuid="h5c1a00000000000000000000000000f9" version="1">威吓 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000fa" version="1">熟练刻印（表演）</content>
-  <content contentuid="h5c1a00000000000000000000000000fb" version="1">表演 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000fc" version="1">熟练刻印（游说）</content>
-  <content contentuid="h5c1a00000000000000000000000000fd" version="1">游说 +2。</content>
-  <content contentuid="h5c1a00000000000000000000000000fe" version="1">元素斗篷</content>
-  <content contentuid="h5c1a00000000000000000000000000ff" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 强酸伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000100" version="1">每回合，3m 内自身外所有单位受到 1d4 强酸伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000101" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 寒冷伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000102" version="1">每回合，3m 内自身外所有单位受到 1d4 寒冷伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000103" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 火焰伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000104" version="1">每回合，3m 内自身外所有单位受到 1d4 火焰伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000105" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 力场伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000106" version="1">每回合，3m 内自身外所有单位受到 1d4 力场伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000107" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 闪电伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000108" version="1">每回合，3m 内自身外所有单位受到 1d4 闪电伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000109" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 黯蚀伤害；自身不受影响。</content>
-  <content contentuid="h5c1a000000000000000000000000010a" version="1">每回合，3m 内自身外所有单位受到 1d4 黯蚀伤害。</content>
-  <content contentuid="h5c1a000000000000000000000000010b" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 毒素伤害；自身不受影响。</content>
-  <content contentuid="h5c1a000000000000000000000000010c" version="1">每回合，3m 内自身外所有单位受到 1d4 毒素伤害。</content>
-  <content contentuid="h5c1a000000000000000000000000010d" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 心灵伤害；自身不受影响。</content>
-  <content contentuid="h5c1a000000000000000000000000010e" version="1">每回合，3m 内自身外所有单位受到 1d4 心灵伤害。</content>
-  <content contentuid="h5c1a000000000000000000000000010f" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 光耀伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000110" version="1">每回合，3m 内自身外所有单位受到 1d4 光耀伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000111" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 雷鸣伤害；自身不受影响。</content>
-  <content contentuid="h5c1a0000000000000000000000000112" version="1">每回合，3m 内自身外所有单位受到 1d4 雷鸣伤害。</content>
-  <content contentuid="h5c1a0000000000000000000000000113" version="1">生机共鸣</content>
-  <content contentuid="h5c1a0000000000000000000000000114" version="1">演奏时，15m 内队伍成员获得「共鸣」：每回合恢复 6 点生命。</content>
-  <content contentuid="h5c1a0000000000000000000000000115" version="1">共鸣</content>
-  <content contentuid="h5c1a0000000000000000000000000116" version="1">每回合恢复 6 点生命；由生机共鸣维持。</content>
-  <content contentuid="h5c1a0000000000000000000000000117" version="1">残火余温 1</content>
-  <content contentuid="h5c1a0000000000000000000000000118" version="1">击杀敌人恢复 5 点生命。</content>
-  <content contentuid="h5c1a0000000000000000000000000119" version="1">残火余温 2</content>
-  <content contentuid="h5c1a000000000000000000000000011a" version="1">击杀敌人恢复 10 点生命。</content>
-  <content contentuid="h5c1a000000000000000000000000011b" version="1">转运护符</content>
-  <content contentuid="h5c1a000000000000000000000000011c" version="1">每天第一次转换的大失败无效。</content>
-  <content contentuid="h5c1a000000000000000000000000011d" version="1">猎印</content>
-  <content contentuid="h5c1a000000000000000000000000011e" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000011f" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000120" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000121" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000122" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000123" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000124" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000125" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000126" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000127" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000128" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000129" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012a" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012b" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012c" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012d" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012e" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000012f" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000130" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000131" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000132" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000133" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000134" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000135" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000136" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000137" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000138" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a0000000000000000000000000139" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000013a" version="1">LV 1，非法术攻击额外造成 1 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000013b" version="1">LV 2，非法术攻击额外造成 2 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000013c" version="1">LV 3，非法术攻击额外造成 3 点伤害</content>
-  <content contentuid="h5c1a000000000000000000000000013d" version="1">LV 4，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a00000000000000000000000000da" version="1">学识渊博 5</content>
+  <content contentuid="h5c1a00000000000000000000000000db" version="1">每层使随机技能加值 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000dc" version="1">熟练刻印（运动）</content>
+  <content contentuid="h5c1a00000000000000000000000000dd" version="1">运动 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000de" version="1">熟练刻印（杂技）</content>
+  <content contentuid="h5c1a00000000000000000000000000df" version="1">杂技 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000e0" version="1">熟练刻印（巧手）</content>
+  <content contentuid="h5c1a00000000000000000000000000e1" version="1">巧手 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000e2" version="1">熟练刻印（隐匿）</content>
+  <content contentuid="h5c1a00000000000000000000000000e3" version="1">隐匿 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000e4" version="1">熟练刻印（奥秘）</content>
+  <content contentuid="h5c1a00000000000000000000000000e5" version="1">奥秘 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000e6" version="1">熟练刻印（历史）</content>
+  <content contentuid="h5c1a00000000000000000000000000e7" version="1">历史 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000e8" version="1">熟练刻印（调查）</content>
+  <content contentuid="h5c1a00000000000000000000000000e9" version="1">调查 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000ea" version="1">熟练刻印（自然）</content>
+  <content contentuid="h5c1a00000000000000000000000000eb" version="1">自然 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000ec" version="1">熟练刻印（宗教）</content>
+  <content contentuid="h5c1a00000000000000000000000000ed" version="1">宗教 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000ee" version="1">熟练刻印（驯兽）</content>
+  <content contentuid="h5c1a00000000000000000000000000ef" version="1">驯兽 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000f0" version="1">熟练刻印（洞悉）</content>
+  <content contentuid="h5c1a00000000000000000000000000f1" version="1">洞悉 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000f2" version="1">熟练刻印（医药）</content>
+  <content contentuid="h5c1a00000000000000000000000000f3" version="1">医药 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000f4" version="1">熟练刻印（察觉）</content>
+  <content contentuid="h5c1a00000000000000000000000000f5" version="1">察觉 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000f6" version="1">熟练刻印（生存）</content>
+  <content contentuid="h5c1a00000000000000000000000000f7" version="1">生存 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000f8" version="1">熟练刻印（欺瞒）</content>
+  <content contentuid="h5c1a00000000000000000000000000f9" version="1">欺瞒 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000fa" version="1">熟练刻印（威吓）</content>
+  <content contentuid="h5c1a00000000000000000000000000fb" version="1">威吓 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000fc" version="1">熟练刻印（表演）</content>
+  <content contentuid="h5c1a00000000000000000000000000fd" version="1">表演 +2。</content>
+  <content contentuid="h5c1a00000000000000000000000000fe" version="1">熟练刻印（游说）</content>
+  <content contentuid="h5c1a00000000000000000000000000ff" version="1">游说 +2。</content>
+  <content contentuid="h5c1a0000000000000000000000000100" version="1">元素斗篷</content>
+  <content contentuid="h5c1a0000000000000000000000000101" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 强酸伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000102" version="1">每回合，3m 内自身外所有单位受到 1d4 强酸伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000103" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 寒冷伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000104" version="1">每回合，3m 内自身外所有单位受到 1d4 寒冷伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000105" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 火焰伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000106" version="1">每回合，3m 内自身外所有单位受到 1d4 火焰伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000107" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 力场伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000108" version="1">每回合，3m 内自身外所有单位受到 1d4 力场伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000109" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 闪电伤害；自身不受影响。</content>
+  <content contentuid="h5c1a000000000000000000000000010a" version="1">每回合，3m 内自身外所有单位受到 1d4 闪电伤害。</content>
+  <content contentuid="h5c1a000000000000000000000000010b" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 黯蚀伤害；自身不受影响。</content>
+  <content contentuid="h5c1a000000000000000000000000010c" version="1">每回合，3m 内自身外所有单位受到 1d4 黯蚀伤害。</content>
+  <content contentuid="h5c1a000000000000000000000000010d" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 毒素伤害；自身不受影响。</content>
+  <content contentuid="h5c1a000000000000000000000000010e" version="1">每回合，3m 内自身外所有单位受到 1d4 毒素伤害。</content>
+  <content contentuid="h5c1a000000000000000000000000010f" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 心灵伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000110" version="1">每回合，3m 内自身外所有单位受到 1d4 心灵伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000111" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 光耀伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000112" version="1">每回合，3m 内自身外所有单位受到 1d4 光耀伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000113" version="1">战斗中每回合，3m 内自身外所有单位受到 1d4 雷鸣伤害；自身不受影响。</content>
+  <content contentuid="h5c1a0000000000000000000000000114" version="1">每回合，3m 内自身外所有单位受到 1d4 雷鸣伤害。</content>
+  <content contentuid="h5c1a0000000000000000000000000115" version="1">生机共鸣</content>
+  <content contentuid="h5c1a0000000000000000000000000116" version="1">演奏时，15m 内队伍成员获得「共鸣」：每回合恢复 6 点生命。</content>
+  <content contentuid="h5c1a0000000000000000000000000117" version="1">共鸣</content>
+  <content contentuid="h5c1a0000000000000000000000000118" version="1">每回合恢复 6 点生命；由生机共鸣维持。</content>
+  <content contentuid="h5c1a0000000000000000000000000119" version="1">残火余温 1</content>
+  <content contentuid="h5c1a000000000000000000000000011a" version="1">击杀敌人恢复 5 点生命。</content>
+  <content contentuid="h5c1a000000000000000000000000011b" version="1">残火余温 2</content>
+  <content contentuid="h5c1a000000000000000000000000011c" version="1">击杀敌人恢复 10 点生命。</content>
+  <content contentuid="h5c1a000000000000000000000000011d" version="1">转运护符</content>
+  <content contentuid="h5c1a000000000000000000000000011e" version="1">每天第一次转换的大失败无效。</content>
+  <content contentuid="h5c1a000000000000000000000000011f" version="1">猎印</content>
+  <content contentuid="h5c1a0000000000000000000000000120" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000121" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000122" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000123" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000124" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000125" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000126" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000127" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000128" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000129" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012a" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012b" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012c" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012d" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012e" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000012f" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000130" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000131" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000132" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000133" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000134" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000135" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000136" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000137" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000138" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000139" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013a" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013b" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013c" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013d" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013e" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a000000000000000000000000013f" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000140" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000141" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000142" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000143" version="1">LV 1，非法术攻击额外造成 2 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000144" version="1">LV 2，非法术攻击额外造成 4 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000145" version="1">LV 3，非法术攻击额外造成 6 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000146" version="1">LV 4，非法术攻击额外造成 8 点伤害</content>
+  <content contentuid="h5c1a0000000000000000000000000147" version="1">LV 5，非法术攻击额外造成 10 点伤害</content>
   <content contentuid="h5c1a0000000000000000000000000ff3" version="1">奥术掌控</content>
   <content contentuid="h5c1a0000000000000000000000000ff4" version="1">战争掌控：可触发次数</content>
   <content contentuid="h5c1a0000000000000000000000000ff8" version="1">命运编织</content>
   <content contentuid="h5c1a0000000000000000000000000ff9" version="1">每长休 3 次：豁免失败时改为大成功（自然 20）。</content>
   <content contentuid="h5c1a0000000000000000000000000ff5" version="1">剩余可触发战争掌控额外伤害的次数；每个攻击动作消耗 1 次。</content>
-  <content contentuid="h5c1a000000000000000000000000013e" version="1">命运编织</content>
-  <content contentuid="h5c1a000000000000000000000000013f" version="1">消耗 1 点命运编织，把失败的豁免改为成功（自然 20）。</content>
-  <content contentuid="h5c1a0000000000000000000000000140" version="1">共鸣演奏</content>
-  <content contentuid="h5c1a0000000000000000000000000141" version="1">消耗 1 个动作开始共鸣演奏；每回合需用 1 个动作维持。</content>
-  <content contentuid="h5c1a0000000000000000000000000142" version="1">维持共鸣</content>
-  <content contentuid="h5c1a0000000000000000000000000143" version="1">消耗 1 个动作维持共鸣演奏。</content>
-  <content contentuid="h5c1a0000000000000000000000000144" version="1">共鸣</content>
-  <content contentuid="h5c1a0000000000000000000000000145" version="1">每回合恢复 6 点生命；由生机共鸣维持。</content>
-  <content contentuid="h5c1a0000000000000000000000000146" version="1">共鸣演奏</content>
-  <content contentuid="h5c1a0000000000000000000000000147" version="1">正在演奏共鸣。</content>
-  <content contentuid="h5c1a0000000000000000000000000148" version="1">生机共鸣（力量）</content>
-  <content contentuid="h5c1a0000000000000000000000000149" version="1">生机共鸣（敏捷）</content>
-  <content contentuid="h5c1a000000000000000000000000014a" version="1">生机共鸣（体质）</content>
-  <content contentuid="h5c1a000000000000000000000000014b" version="1">生机共鸣（智力）</content>
-  <content contentuid="h5c1a000000000000000000000000014c" version="1">生机共鸣（感知）</content>
-  <content contentuid="h5c1a000000000000000000000000014d" version="1">生机共鸣（魅力）</content>
-  <content contentuid="h5c1a000000000000000000000000014e" version="1">混沌浪潮·反制</content>
-  <content contentuid="h5c1a000000000000000000000000014f" version="1">施放 1 环及以上法术时，50% 概率被反制并改为免费释放一个随机已学会法术。</content>
-  <content contentuid="h5c1a0000000000000000000000000150" version="1">混沌浪潮</content>
-  <content contentuid="h5c1a0000000000000000000000000151" version="1">本回合内可免费释放该法术。</content>
+  <content contentuid="h5c1a0000000000000000000000000148" version="1">命运编织</content>
+  <content contentuid="h5c1a0000000000000000000000000149" version="1">消耗 1 点命运编织，把失败的豁免改为成功（自然 20）。</content>
+  <content contentuid="h5c1a000000000000000000000000014a" version="1">共鸣演奏</content>
+  <content contentuid="h5c1a000000000000000000000000014b" version="1">消耗 1 个动作开始共鸣演奏；每回合需用 1 个动作维持。</content>
+  <content contentuid="h5c1a000000000000000000000000014c" version="1">维持共鸣</content>
+  <content contentuid="h5c1a000000000000000000000000014d" version="1">消耗 1 个动作维持共鸣演奏。</content>
+  <content contentuid="h5c1a000000000000000000000000014e" version="1">共鸣</content>
+  <content contentuid="h5c1a000000000000000000000000014f" version="1">每回合恢复 6 点生命；由生机共鸣维持。</content>
+  <content contentuid="h5c1a0000000000000000000000000150" version="1">共鸣演奏</content>
+  <content contentuid="h5c1a0000000000000000000000000151" version="1">正在演奏共鸣。</content>
+  <content contentuid="h5c1a0000000000000000000000000152" version="1">生机共鸣（力量）</content>
+  <content contentuid="h5c1a0000000000000000000000000153" version="1">生机共鸣（敏捷）</content>
+  <content contentuid="h5c1a0000000000000000000000000154" version="1">生机共鸣（体质）</content>
+  <content contentuid="h5c1a0000000000000000000000000155" version="1">生机共鸣（智力）</content>
+  <content contentuid="h5c1a0000000000000000000000000156" version="1">生机共鸣（感知）</content>
+  <content contentuid="h5c1a0000000000000000000000000157" version="1">生机共鸣（魅力）</content>
+  <content contentuid="h5c1a0000000000000000000000000158" version="1">混沌浪潮·反制</content>
+  <content contentuid="h5c1a0000000000000000000000000159" version="1">施放 1 环及以上法术时，50% 概率被反制并改为免费释放一个随机已学会法术。</content>
+  <content contentuid="h5c1a000000000000000000000000015a" version="1">混沌浪潮</content>
+  <content contentuid="h5c1a000000000000000000000000015b" version="1">本回合内可免费释放该法术。</content>
 </contentList>

@@ -69,7 +69,7 @@ QTY_TABLE = {
     "food": (3, 4, 5, 6, 7, 8),
     "pack": (1, 2, 3, 4, 5, 6),
     "herb": (15, 20, 25, 30, 35, 40),
-    "consumable": (2, 3, 4, 5, 6, 7),
+    "consumable": (5, 8, 11, 14, 17, 20),
 }
 
 TOL = 1e-6
@@ -294,7 +294,8 @@ def main():
         food = min(C["QTY"]["food"] + tier, C["QTY_CAP"]["food"])
         pack = min(C["QTY"]["pack"] + tier, C["QTY_CAP"]["pack"])
         herb = min(C["QTY"]["herbMul"] * (C["QTY"]["herbBase"] + tier), C["QTY_CAP"]["herb"])
-        cons = min(C["QTY"]["consumable"] + tier, C["QTY_CAP"]["consumable"])
+        step = C["QTY"]["consumableStep"] if "consumableStep" in C["QTY"] else 1
+        cons = min(C["QTY"]["consumable"] + step * tier, C["QTY_CAP"]["consumable"])
         got = {"food": food, "pack": pack, "herb": herb, "consumable": cons}
         print("  tier %d: food=%d pack=%d herb=%d consumable=%d"
               % (tier, food, pack, herb, cons))

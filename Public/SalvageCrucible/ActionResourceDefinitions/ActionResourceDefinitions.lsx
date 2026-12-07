@@ -13,6 +13,15 @@
           <attribute id="ShowOnActionResourcePanel" type="bool" value="false"/>
           <attribute id="UUID" type="guid" value="5c1a0000-0000-4000-8000-000000000012"/>
         </node>
+        <node id="ActionResourceDefinition">
+          <attribute id="Description" type="TranslatedString" handle="h5c1a0000000000000000000000000ff1" version="1"/>
+          <attribute id="DisplayName" type="TranslatedString" handle="h5c1a0000000000000000000000000ff0" version="1"/>
+          <attribute id="MaxLevel" type="uint32" value="0"/>
+          <attribute id="Name" type="FixedString" value="SCR_ArcPB"/>
+          <attribute id="ReplenishType" type="FixedString" value="Never"/>
+          <attribute id="ShowOnActionResourcePanel" type="bool" value="false"/>
+          <attribute id="UUID" type="guid" value="5c1a0000-0000-4000-8000-000000000013"/>
+        </node>
       </children>
     </node>
   </region>

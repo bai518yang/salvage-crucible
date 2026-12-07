@@ -2,17 +2,17 @@
 --
 -- 规则：
 --   * 持有者等级 X（1-4）；非法术攻击命中角色时，给目标叠 1 层「猎印」（上限 X）。
---   * 每层使**该持有者**对目标的非法术攻击伤害 +1；命中当次的新层也生效。
+--   * 每层使**该持有者**对目标的非法术攻击伤害 +2（上限 5 层 = +10）；命中当次的新层也生效。
 --   * 多个持有者各自独立：每个队伍槽位一套状态（SCR_HUNT_S<slot> 可见叠层，
 --     SCR_AIM_S<slot>_<level> 隐藏层级判定）。
 --   * 目标头像下显示「猎印」图标；图标数字 = 层数（StackType Additive + MaxAmount）；
 --     悬停描述在运行时写成“由 <角色名> 施加”，用来显示归属。
 --
 -- 实现要点：
---   * 伤害加成用被动 Boosts 里的 HasStatus('SCR_AIM_S<slot>_<n>', context.Target,
---     context.Source)：只算攻击者本人那套（原版 HUNTERS_MARK 同款）。
---   * 状态施加是帧末生效，所以命中当次新叠的那 1 层用 ApplyDamage 补（统计上等于
---     “先上 debuff，再按最新层数结算伤害”）。
+--   * 伤害不是被动 Boosts，而是命中时用 Osi.ApplyDamage 直接补一段同类型伤害，
+--     数值 = 当前层数 × 2（叠层那一下用新层数）；叠满 5 层后每次命中 +10。
+--   * 状态施加是帧末生效，所以“叠层那一下”的伤害直接按新层数补，等价于
+--     “先上 debuff，再按最新层数结算伤害”。
 SC = SC or {}
 SC.Hunter = SC.Hunter or {}
 
@@ -88,14 +88,16 @@ local function refreshName(slot, guid, lv)
     local h = descHandle(slot, lv)
     if not h or not guid then return end
     local text = "LV " .. tostring(lv) .. "，" .. charName(guid)
-        .. "，非法术攻击额外造成 " .. tostring(lv) .. " 点伤害"
+        .. "，非法术攻击额外造成 " .. tostring(lv * 2) .. " 点伤害"
     pcall(Ext.Loca.UpdateTranslatedString, h, text)
 end
 
 -- 当前层数（目标身上属于该槽位的隐藏层级状态）
+local MAX_MARK = 5
+
 local function markLevel(target, slot)
     local lv = 0
-    for n = 1, 4 do
+    for n = 1, MAX_MARK do
         if hasStatus(target, AIM_STATUS:format(slot, n)) then lv = n end
     end
     return lv
@@ -183,23 +185,24 @@ local function onDealDamage(e)
 
     local slot = slotFor(caster)
     local cur = markLevel(target, slot)
-    if cur >= lvl then
-        SC.Log("hunter: mark full slot=" .. slot .. " lv=" .. cur .. "/" .. lvl
-            .. " target=" .. target)
-        return
+    local newLv = cur < lvl and (cur + 1) or cur
+    if cur < lvl then
+        -- 叠层（状态帧末生效：先摘旧层再上新的）
+        if cur > 0 then
+            pcall(Osi.RemoveStatus, target, AIM_STATUS:format(slot, cur))
+            pcall(Osi.RemoveStatus, target, HUNT_STATUS:format(slot, cur))
+        end
+        refreshName(slot, caster, newLv)
+        pcall(Osi.ApplyStatus, target, AIM_STATUS:format(slot, newLv), -1, 1, caster)
+        -- 可见状态：名字统一「猎印」，tooltip 描述显示 LV 与赋予角色
+        pcall(Osi.ApplyStatus, target, HUNT_STATUS:format(slot, newLv), -1, 1, caster)
     end
-    if cur > 0 then
-        pcall(Osi.RemoveStatus, target, AIM_STATUS:format(slot, cur))
-        pcall(Osi.RemoveStatus, target, HUNT_STATUS:format(slot, cur))
-    end
-    local newLv = cur + 1
-    refreshName(slot, caster, newLv)
-    pcall(Osi.ApplyStatus, target, AIM_STATUS:format(slot, newLv), -1, 1, caster)
-    -- 可见状态：名字统一「猎印」，tooltip 描述显示 LV 与赋予角色
-    pcall(Osi.ApplyStatus, target, HUNT_STATUS:format(slot, newLv), -1, 1, caster)
+    -- 伤害加成（设计 §5.4 #13「角色对该目标的攻击伤害 +1/层」）：
+    -- 每次命中都按**当前层数**结算，叠满后每次仍是 +lvl（不再只补叠层那一下）。
     local dtype = damageTypeOf(hit or {})
-    pcall(Osi.ApplyDamage, target, newLv, dtype, caster)
+    pcall(Osi.ApplyDamage, target, newLv * 2, dtype, caster)
     SC.Log("hunter: mark slot=" .. slot .. " " .. tostring(newLv) .. "/" .. lvl
+        .. (cur < lvl and "" or " (full)")
         .. " dtype=" .. tostring(dtype) .. " caster=" .. caster .. " target=" .. target)
     SC.SaveLog()
 end

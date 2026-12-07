@@ -1,14 +1,19 @@
--- 奥术掌控（#2）· 首次伤害附加 (M d N)/2（脚本部分）
+-- 奥术掌控（#2）· 首次伤害附加：≤10 级半骰 / ≥11 级完整骰（脚本部分）
 --
--- 设计：每次施法对每个目标结算 1 次 —— 该目标首次伤害额外附加该法术主伤害骰的一半
---       （先掷 M d N 再减半向下取整；固定加值不计；仅 1 环以上伤害法术；只对角色）。
+-- 设计：每次施法对每个目标结算 1 次 —— 该目标首次伤害额外附加该法术主伤害骰：
+--       角色等级 ≤10：M d N 掷出后减半、向下取整；
+--       角色等级 ≥11：完整 M d N。
+--       固定加值不计；仅 1 环以上伤害法术；只对角色。
 -- 实现：
 --   * DealDamage 事件里取 Hit.SpellId（法术名）、Hit.SpellLevel（环位）、
 --     Target、Caster、StoryActionId（每次施法唯一）。
 --   * 查表 Shared/Data/SpellDice.lua（t292_gen_spell_dice.py 生成）拿该法术的伤害骰，
---     按实际环位补足后，给目标挂一条"伤害载体状态"（SCR_AD_<骰型>_<类型>），
---     其 OnApplyFunctors 执行 DealDamage((M d N)/2, 类型) 并自我移除 —— 掷骰、减半、
---     伤害类型、战斗记录显示全部由引擎正常管线完成。
+--     按实际环位补足后，给目标挂一条"伤害载体状态"（SCR_AD_<骰型>_<类型> 半骰 /
+--     SCR_ADF_<骰型>_<类型> 完整骰），其 OnApplyFunctors 执行 DealDamage((M d N)/2)
+--     或 DealDamage(M d N) 并自我移除 —— 掷骰、减半、伤害类型、战斗记录显示
+--     全部由引擎正常管线完成。
+--   * 等级读取：优先 Osi.GetLevel(caster)；失败时退回 Ext.Entity.Get(caster).Stats.Level；
+--     都取不到按 1 级处理（半骰，保守）。
 --   * 防重复/防连环：同一 (StoryActionId, 目标) 只结算一次；载体状态造成的伤害没有法术名，
 --     因此不会被本模块或 #3 元素掌控再次触发。
 SC = SC or {}
@@ -61,6 +66,45 @@ local function isCharacter(guid)
     return ok and tonumber(v) == 1
 end
 
+-- 角色等级：Osi.GetLevel 是 BG3 原生 Osiris 查询；取不到时退回 Stats.Level。
+-- 都取不到按 1 级处理（≤10 级 → 半骰，沿用旧行为，保守）。
+-- PB 桥接：读引擎写进行动资源的熟练加值（#2 被动 Boost: ActionResource(SCR_ArcPB, ProficiencyBonus, 0)）
+local PB_RESOURCE = "SCR_ArcPB"
+-- 引擎侧条件：`IF(CharacterLevelGreaterThan(8)):ActionResource(SCR_ArcPB,1,0)`
+-- 等级 ≥9 ⇒ 熟练加值 ≥+4 ⇒ 资源=1 ⇒ 用完整主伤害骰；否则半骰。
+local FULL_MARK = 1
+
+local function resourceValue(guid, res)
+    local ok, v = pcall(Osi.GetActionResourceValuePersonal, guid, res, 0)
+    if not ok then return nil end
+    return tonumber(v)
+end
+
+local function fullDice(guid)
+    local v = resourceValue(guid, PB_RESOURCE)
+    return (v ~= nil and v >= FULL_MARK), v
+end
+
+local function resourceValue(guid, res)
+    local ok, v = pcall(Osi.GetActionResourceValuePersonal, guid, res, 0)
+    if not ok then return nil end
+    return tonumber(v)
+end
+
+local function characterLevel(guid)
+    local lv = nil
+    local fn = Osi.GetLevel
+    if type(fn) == "function" then
+        local ok, v = pcall(fn, guid)
+        if ok then lv = tonumber(v) end
+    end
+    if not lv or lv <= 0 then
+        local ok2, v2 = pcall(function() return Ext.Entity.Get(guid).Stats.Level end)
+        if ok2 then lv = tonumber(v2) end
+    end
+    return lv or 1
+end
+
 local function onDealDamage(e)
     if SC.ArcaneDice.applying then return end
     local hit = e.Hit
@@ -93,33 +137,38 @@ local function onDealDamage(e)
     SC.ArcaneDice.seen[key] = true
     SC.ArcaneDice.count = SC.ArcaneDice.count + 1
 
-    -- 0.60.0：附加伤害改为 (M d N)/2 —— 单段法术总伤害 = M d N + (M d N)/2。
-    -- 走正常伤害管线：给目标挂一条"伤害载体状态"，OnApplyFunctors 里是 DealDamage((<骰型>)/2,<类型>)，
+    -- 0.60.0：附加伤害改为 (M d N)/2。
+    -- 2026-12-07：≤10 级仍半骰；≥11 级改完整骰（SCR_ADF_ 载体）。
+    -- 走正常伤害管线：给目标挂一条"伤害载体状态"，OnApplyFunctors 里是
+    -- DealDamage((<骰型>)/2,<类型>) 或 DealDamage(<骰型>,<类型>)，
     -- 掷骰与减半都由引擎完成，随后立刻移除自己（同原版 Divination_Damage_Fire 的写法）。
     local dice = diceForLevel(info, level)
-    local carrier = "SCR_AD_" .. tostring(dice) .. "_" .. tostring(info.dtype)
+    local full, mark = fullDice(caster)
+    SC.Log(string.format("arcanedice: fullmark=%s full=%s", tostring(mark), tostring(full)))
+    local prefix = full and "SCR_ADF_" or "SCR_AD_"
+    local carrier = prefix .. tostring(dice) .. "_" .. tostring(info.dtype)
     SC.ArcaneDice.applying = true
     local ok = pcall(Osi.ApplyStatus, target, carrier, 1)
     SC.ArcaneDice.applying = false
     if ok then
-        log(string.format("half spell=%s lvl=%d dice=(%s)/2 type=%s target=%s via=%s",
-            spell, level, tostring(dice), tostring(info.dtype),
-            tostring(target):sub(1, 8), carrier))
+        log(string.format("%s spell=%s lvl=%d clevel=%d dice=%s type=%s target=%s via=%s",
+            full and "full" or "half", spell, level, pb, tostring(dice),
+            tostring(info.dtype), tostring(target):sub(1, 8), carrier))
         return
     end
-    -- 载体状态不存在时退回直接扣血（自己掷骰后取半）
+    -- 载体状态不存在时退回直接扣血（自己掷骰后按等级取半/完整）
     local value = rollDice(dice)
     if not value then
         log("skip bad dice " .. tostring(spell) .. " dice=" .. tostring(dice))
         return
     end
-    value = math.floor(value / 2)
+    if not full then value = math.floor(value / 2) end
     SC.ArcaneDice.applying = true
     local ok2 = pcall(Osi.ApplyDamage, target, value, info.dtype, caster)
     SC.ArcaneDice.applying = false
-    log(string.format("half spell=%s lvl=%d dice=(%s)/2=%d type=%s target=%s carrier=fail fallback=%s",
-        spell, level, tostring(dice), value, tostring(info.dtype),
-        tostring(target):sub(1, 8), tostring(ok2)))
+    log(string.format("%s spell=%s lvl=%d clevel=%d dice=%s=%d type=%s target=%s carrier=fail fallback=%s",
+        full and "full" or "half", spell, level, pb, tostring(dice), value,
+        tostring(info.dtype), tostring(target):sub(1, 8), tostring(ok2)))
 end
 
 function SC.ArcaneDice.Install()

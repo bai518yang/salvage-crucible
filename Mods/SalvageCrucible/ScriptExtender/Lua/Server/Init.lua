@@ -57,7 +57,7 @@ pcall(SC.Debuff17.Install)      -- #17 狂饮暴食：献祭解除确认框 + �
 pcall(SC.Debuff18.Install)      -- #18 孤独恐惧：12m 孤立判定 + 1d4 心灵
 pcall(SC.Debuff19.Install)      -- #19 贪婪咒印：拾取金币 25% 3d10 力场
 pcall(SC.ItemGuard.Install)     -- 物品保护：丢弃/营地箱回收 + 读档自检（模板/stats 已固化）
-pcall(SC.Multiplayer.Install)   -- 多人：头像枚举 / 行囊补发（事件驱动）
+pcall(SC.Multiplayer.Install)
 
 local setupAttempts = 0
 

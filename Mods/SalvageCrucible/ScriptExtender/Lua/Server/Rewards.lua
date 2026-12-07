@@ -198,7 +198,8 @@ local function settleConsumable(guid, tier)
         return 0
     end
     local entry = list[math.random(#list)]
-    local qty = math.min(C.QTY.consumable + tier, C.QTY_CAP.consumable)
+    local qty = math.min(C.QTY.consumable + (C.QTY.consumableStep or 1) * tier,
+        C.QTY_CAP.consumable)
     local made = giveItems(entry.tpl, guid, qty)
     SC.Log("settle consumable " .. tostring(entry.stat) .. " " .. tostring(rarity)
         .. " x" .. tostring(made) .. "/" .. tostring(qty))

@@ -239,3 +239,60 @@ data "Weight" "0"
 data "ValueOverride" "0"
 data "Vitality" "-1"
 
+
+using "Shout_SecondWind"
+data "SpellProperties" "ApplyStatus(SCR_MARK_TEST_ELEM,100,1)"
+data "UseCosts" "ActionPoint:0"
+data "DisplayName" "h5c1a0000000000000000000000000003b"
+data "Description" "h5c1a0000000000000000000000000003c"
+data "Icon" "SC_Icon_Buff_08"
+data "Cooldown" ""
+data "Requirements" ""
+data "Requirements2" ""
+
+
+using "Shout_SecondWind"
+data "SpellProperties" "ApplyStatus(SCR_MARK_TEST_GOLD,100,1)"
+data "UseCosts" "ActionPoint:0"
+data "DisplayName" "h5c1a0000000000000000000000000ffa"
+data "Description" "h5c1a0000000000000000000000000ffb"
+data "Icon" "SC_Icon_Buff_01"
+data "Cooldown" ""
+data "Requirements" ""
+data "Requirements2" ""
+
+using "Shout_SecondWind"
+data "SpellProperties" "ApplyStatus(SCR_MARK_TEST_GOLD,100,1)"
+data "UseCosts" "ActionPoint:0"
+data "DisplayName" "h5c1a0000000000000000000000000ffc"
+data "Description" "h5c1a0000000000000000000000000ffd"
+data "Icon" "SC_Icon_Buff_02"
+data "Cooldown" ""
+data "Requirements" ""
+data "Requirements2" ""
+
+using "Shout_SecondWind"
+data "SpellProperties" "ApplyStatus(SCR_MARK_TEST_GOLD,100,1)"
+data "UseCosts" "ActionPoint:0"
+data "DisplayName" "h5c1a0000000000000000000000000ffe"
+data "Description" "h5c1a0000000000000000000000000fff"
+data "Icon" "SC_Icon_Buff_03"
+data "Cooldown" ""
+data "Requirements" ""
+data "Requirements2" ""
+
+using "Shout_SecondWind"
+data "SpellProperties" "ApplyStatus(SCR_MARK_TEST_GOLD,100,1)"
+data "UseCosts" "ActionPoint:0"
+data "DisplayName" "h5c1a0000000000000000000000000ff7"
+data "Description" "h5c1a0000000000000000000000000ff2"
+data "Icon" "SC_Icon_Buff_02"
+data "Cooldown" ""
+data "Requirements" ""
+data "Requirements2" ""
+
+
+
+
+
+

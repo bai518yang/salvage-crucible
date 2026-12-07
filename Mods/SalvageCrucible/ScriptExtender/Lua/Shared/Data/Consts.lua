@@ -19,18 +19,19 @@ return {
   PERM_TIER_P = { gold = 10, purple = 30, blue = 60 },
 
   -- 数量（§4.4）：食物 3+档位 / 补给包 1+档位 / 草药 5×(3+档位) / 消耗品 2+档位
-  QTY = { food = 3, pack = 1, herbBase = 3, herbMul = 5, consumable = 2 },
-  QTY_CAP = { food = 8, pack = 6, herb = 40, consumable = 7 },
+  QTY = { food = 3, pack = 1, herbBase = 3, herbMul = 5, consumable = 5, consumableStep = 3 },
+  QTY_CAP = { food = 8, pack = 6, herb = 40, consumable = 20 },
 
   -- 永久 buff / debuff（§5.4 / §6）
   PERM_CAP = {  -- 每项上限（按 v3.2 §5.4 表）
     STEEL = 1, ARCANE = 1, ELEMENTAL = 1,
     ATTRIBUTE = 6, FATE = 1, ADAMANTINE = 13, DRAGON = 3, LUCKCHARM = 1,
     AFFINITY = 1, CHAOS = 1,
-    WIND = 3, TOUGH = 5, ECHO = 3, HUNTER = 3, DEATHWARD = 1,
+    WIND = 3, TOUGH = 5, ECHO = 3, HUNTER = 5, DEATHWARD = 1,
     SKILLED = 0, GIFT = 3, CLOTHELEMENT = 1, RESONANCE = 1, EMBER = 2,
   },
   DEBUFF = { DAILY_CAP = 6, FATAL_TURNS = 10, GRUDGE_STEP = 30, GRUDGE_CAP = 90, GRUDGE_MAX_STACK = 3 },
   TEMP_BUFF = { POTION_STACK = 10, RING_COUNT = 10 },
   ITEM = { LIQUID_PRICE = 200, ESSENCE_PRICE = 3000, BAG_WEIGHT = 0 },
+  GIFT = { PER_STACK = 3 },  -- 熔炉馈赠：每层每长休给 3 件
 }
