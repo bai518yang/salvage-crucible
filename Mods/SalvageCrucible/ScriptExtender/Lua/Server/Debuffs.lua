@@ -319,6 +319,37 @@ function SC.Debuffs.Clear(state, guid)
     SC.Log("debuff: cleared on " .. guid)
 end
 
+-- 长休：清空「所有」队伍成员的 debuff（含营地看家、不在随行队伍的成员）。
+-- UserCharacterLongRested 只对出战队员各触发一次，营地看家的队友不会触发，
+-- 所以这里不看事件角色，统一扫 SC.PartyMembers() + state.chars（后者兜底枚举失败/已不在队伍的角色）。
+function SC.Debuffs.ClearAll(state, why)
+    local list, seen = {}, {}
+    local function add(g)
+        g = SC.NormCharId(g)
+        if g and not seen[g] then
+            seen[g] = true
+            list[#list + 1] = g
+        end
+    end
+    local okM, members = pcall(SC.PartyMembers)
+    if okM and type(members) == "table" then
+        for _, g in ipairs(members) do add(g) end
+    else
+        SC.Log("debuff: ClearAll PartyMembers failed " .. tostring(members))
+    end
+    for g in pairs((type(state) == "table" and state.chars) or {}) do add(g) end
+    local n = 0
+    for _, g in ipairs(list) do
+        local okC, err = pcall(SC.Debuffs.Clear, state, g)
+        if okC then
+            n = n + 1
+        else
+            SC.Log("debuff: ClearAll failed " .. g .. " err=" .. tostring(err))
+        end
+    end
+    SC.Log("debuff: cleared all n=" .. tostring(n) .. " why=" .. tostring(why))
+end
+
 -- ---------------------------------------------------------------------------
 -- A* 战斗期状态管理（设计 §6.1）
 -- 本体 A = 角色界面被动；战斗类在每场战斗开始时挂 A*（5 回合），脱战移除。

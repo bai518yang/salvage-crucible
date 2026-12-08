@@ -233,8 +233,14 @@ local function onLongRest(character, level)
     local ok, err = pcall(SC.Rewards.OnLongRest, cg)
     if not ok then SC.Log("long rest handler error: " .. tostring(err)) end
     local state = SC.State.Load()
-    local ok2, err2 = pcall(SC.Debuffs.Clear, state, cg)
-    if not ok2 then SC.Log("debuff clear error: " .. tostring(err2)) end
+    -- 长休清空全部队伍成员（含营地看家）：UserCharacterLongRested 每个出战队员各触发一次，
+    -- 用一次性守卫避免同一场长休重复扫全队。
+    if not SC.Debuffs.restClearBusy then
+        SC.Debuffs.restClearBusy = true
+        Ext.Timer.WaitFor(5000, function() SC.Debuffs.restClearBusy = false end)
+        local ok2, err2 = pcall(SC.Debuffs.ClearAll, state, "long-rest")
+        if not ok2 then SC.Log("debuff clear error: " .. tostring(err2)) end
+    end
 
     pcall(SC.Crucible.RefreshAffinity, cg)
 

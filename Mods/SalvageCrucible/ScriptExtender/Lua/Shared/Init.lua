@@ -4,7 +4,7 @@ SC = SC or {}
 
 SC.MOD_UUID = "c7f1e2a4-8b3d-4f6a-9d2e-5a4b3c2d1e0f"
 SC.MOD_TABLE = "SalvageCrucible"
-SC.BUILD = "P2a-1.0.31"
+SC.BUILD = "P2a-1.0.32"
 
 SC.LOG_LINES = {}
 SC.LOG_MAX = 400
